@@ -34,10 +34,10 @@ export default function LoginPage(): React.ReactElement {
             <LuShieldCheck size={28} />
           </div>
           <h2 className="login-brand-title">
-            <span>Ever</span>Mart POS
+            <span>Ever</span>Mart Subscrition
           </h2>
           <p className="login-brand-subtitle">
-            Sign in to access the POS terminal.
+            Sign in to access the Subscrition terminal.
           </p>
         </div>
 
