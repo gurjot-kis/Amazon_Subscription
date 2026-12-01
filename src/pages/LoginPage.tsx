@@ -1,5 +1,5 @@
-import React, { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { LuMail, LuLock, LuEye, LuEyeOff, LuShieldCheck } from "react-icons/lu";
 
@@ -7,20 +7,23 @@ import { PUBLIC_ROUTES } from "../routes";
 import "../styles/LoginPage.css";
 
 export default function LoginPage(): React.ReactElement {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const navigate = useNavigate();
+
+  const [email, setEmail] = useState("subscription@evermart.com");
+  const [password, setPassword] = useState("Admin@123");
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleLogin = (event: FormEvent<HTMLFormElement>) => {
+  const handleLogin = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     if (!email.trim() || !password.trim()) {
       return;
     }
 
-    toast.error("Invalid credentials");
+    toast.success("Login successful!");
+    navigate("/landing-page");
   };
-
+  
   return (
     <div className="login-page-wrapper">
       {/* Decorative ambient background accents */}
