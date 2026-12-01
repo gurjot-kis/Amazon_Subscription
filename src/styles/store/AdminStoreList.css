@@ -1,0 +1,317 @@
+/* ── Page wrapper ─────────────────────────────────────────── */
+.storelist-page {
+  width: 100%;
+}
+
+/* ── Store avatar ─────────────────────────────────────────── */
+.storelist-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.storelist-avatar {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #e8eef5;
+}
+
+.storelist-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.storelist-avatar-initials {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1b3a5c;
+  background-color: #d0dff0;
+  border-radius: 8px;
+}
+
+/* ── Name / subtext ───────────────────────────────────────── */
+.storelist-name-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.storelist-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1b3a5c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.storelist-subtext {
+  font-size: 12px;
+  color: #6b7a8d;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Contact cell ─────────────────────────────────────────── */
+.storelist-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.storelist-contact-text {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #3c4a5c;
+}
+
+.storelist-icon {
+  flex-shrink: 0;
+  color: #6b7a8d;
+}
+
+/* ── Location cell ────────────────────────────────────────── */
+.storelist-location {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 160px;
+}
+
+.storelist-location-icon {
+  flex-shrink: 0;
+  color: #e05c2a;
+}
+
+.storelist-location-text {
+  font-size: 13px;
+  color: #3c4a5c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Custom Verification Pill & Dropdown ──────────────────── */
+.storelist-verify-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.store-v-dropdown-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.store-v-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  background: none;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.store-v-badge:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+.store-v-badge:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.store-v-badge:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Pill Themes */
+.store-v--verified {
+  background-color: #ecfdf5;
+  color: #059669;
+  border-color: #a7f3d0;
+}
+
+.store-v--pending {
+  background-color: #fffbeb;
+  color: #b45309;
+  border-color: #fde68a;
+}
+
+.store-v--rejected {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.store-v-badge-icon {
+  flex-shrink: 0;
+}
+
+.store-v-chevron {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+  opacity: 0.7;
+}
+
+.store-v-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+/* Mutation Spinner */
+.store-v-spinner {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: store-v-spin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes store-v-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Floating Portal Menu ─────────────────────────────────── */
+.store-v-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow:
+    0 4px 6px -2px rgba(15, 23, 42, 0.05),
+    0 12px 24px -4px rgba(15, 23, 42, 0.12);
+  padding: 5px;
+  min-width: 140px;
+  animation: store-v-pop 0.15s ease-out;
+}
+
+@keyframes store-v-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.store-v-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s;
+  text-align: left;
+  font-family: inherit;
+}
+
+.store-v-option:hover {
+  background-color: #f8fafc;
+}
+
+.store-v-option.is-active {
+  background-color: #f1f5f9;
+  font-weight: 700;
+}
+
+.store-v-option-icon {
+  flex-shrink: 0;
+}
+
+.store-v-option.store-v--verified .store-v-option-icon {
+  color: #059669;
+}
+.store-v-option.store-v--pending .store-v-option-icon {
+  color: #b45309;
+}
+.store-v-option.store-v--rejected .store-v-option-icon {
+  color: #dc2626;
+}
+
+.store-v-option-label {
+  color: #334155;
+  flex: 1;
+}
+
+.store-v-check {
+  margin-left: auto;
+  color: #1b3a5c;
+  flex-shrink: 0;
+}
+
+/* ── Rejection hint ───────────────────────────────────────── */
+.storelist-rejection-hint {
+  font-size: 11px;
+  color: #dc2626;
+  max-width: 160px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  cursor: default;
+  margin-left: 4px;
+}
+
+/* ── Actions cell ─────────────────────────────────────────── */
+.storelist-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.storelist-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 7px;
+  background-color: #e8eef5;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  padding: 0;
+}
+
+.storelist-action-btn:hover {
+  background-color: #d0dff0;
+}
+
+.storelist-action-btn svg {
+  font-size: 17px;
+}

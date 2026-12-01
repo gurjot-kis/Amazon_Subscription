@@ -1,29 +1,114 @@
-import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import React, { useState, type FormEvent } from "react";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { LuMail, LuLock, LuEye, LuEyeOff, LuShieldCheck } from "react-icons/lu";
 
-import { PUBLIC_ROUTES } from "../routes";
+import { ROUTES } from "../routes";
+import { getStoredToken, getStoredUser, setAuthSession } from "../utils/auth";
+import { getPostLoginRoute } from "../utils/roles";
+import { useAppDispatch } from "../store/hooks";
+import { setCredentials } from "../features/auth/authSlice";
+import { setRole } from "../features/auth/roleSlice";
+import { useAdminLoginMutation } from "../features/auth/authApi";
 import "../styles/LoginPage.css";
 
 export default function LoginPage(): React.ReactElement {
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
 
-  const [email, setEmail] = useState("subscription@evermart.com");
-  const [password, setPassword] = useState("Admin@123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleLogin = (event: React.SubmitEvent<HTMLFormElement>) => {
+  const [adminLogin, { isLoading }] = useAdminLoginMutation();
+
+  if (getStoredToken()) {
+    return <Navigate to={getPostLoginRoute(getStoredUser()?.role)} replace />;
+  }
+
+  const handleLogin = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     if (!email.trim() || !password.trim()) {
+      toast.error("Validation error", {
+        description: "Please enter both your email address and password.",
+      });
       return;
     }
 
-    toast.success("Login successful!");
-    navigate("/landing-page");
+    try {
+      const response = await adminLogin({
+        email: email.trim(),
+        password: password.trim(),
+      }).unwrap();
+      const authData = response?.data;
+
+      if (!authData) {
+        throw new Error(
+          response?.message || "Invalid response received from server.",
+        );
+      }
+
+      // Handle both nested user response ({ user: {...}, token }) and flat response
+      const rawData = authData as any;
+      const userPayload = rawData.user || rawData;
+
+      const authUser = {
+        ...userPayload,
+        _id: String(userPayload._id || userPayload.user_id || ""),
+        user_id: String(userPayload.user_id || userPayload._id || ""),
+        name: String(userPayload.name || userPayload.fullName || "Admin"),
+        email: String(userPayload.email || email.trim()),
+        role: String(userPayload.role || rawData.role || "admin"),
+        profilePicture:
+          userPayload.profilePicture ||
+          userPayload.profile_picture ||
+          userPayload.avatar ||
+          rawData.profilePicture ||
+          "",
+        token: String(rawData.token || userPayload.token || ""),
+      };
+
+      // Store in LocalStorage / Cookie Session
+      setAuthSession(authUser);
+
+      // Sync Redux Auth Store
+      dispatch(
+        setCredentials({
+          user: {
+            _id: authUser._id,
+            name: authUser.name,
+            phone: userPayload.phone || authUser.email,
+            gender: userPayload.gender || "unknown",
+            status: userPayload.status?.toString() || "active",
+            avatar: authUser.profilePicture,
+            createdAt: userPayload.createdAt || new Date().toISOString(),
+            updatedAt: userPayload.updatedAt || new Date().toISOString(),
+            token: authUser.token,
+          },
+          token: authUser.token,
+        }),
+      );
+
+      // Sync Redux Role Store
+      dispatch(setRole(authUser.role as "SuperAdmin" | "Vendor"));
+
+      toast.success("Login successful");
+
+      navigate(getPostLoginRoute(authUser.role), { replace: true });
+    } catch (err: any) {
+      console.error("Login failed:", err);
+      const errMsg =
+        err?.data?.message ||
+        err?.message ||
+        "Invalid credentials. Please verify and try again.";
+
+      toast.error("Authentication failed", {
+        description: errMsg,
+      });
+    }
   };
-  
+
   return (
     <div className="login-page-wrapper">
       {/* Decorative ambient background accents */}
@@ -37,11 +122,11 @@ export default function LoginPage(): React.ReactElement {
             <LuShieldCheck size={28} />
           </div>
           <h2 className="login-brand-title">
-            <span>Ever</span>Mart Subscrition
+            <span>Ever</span>Mart
           </h2>
-          <p className="login-brand-subtitle">
-            Sign in to access the Subscrition terminal.
-          </p>
+          {/* <p className="login-brand-subtitle">
+            Enter your credentials to access the admin portal.
+          </p> */}
         </div>
 
         {/* Login Form */}
@@ -57,7 +142,7 @@ export default function LoginPage(): React.ReactElement {
                 id="loginEmail"
                 type="email"
                 className="login-input-control"
-                placeholder="cashier@domain.com"
+                placeholder="name@domain.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -72,10 +157,7 @@ export default function LoginPage(): React.ReactElement {
               <label className="login-input-label" htmlFor="loginPassword">
                 Password
               </label>
-              <Link
-                to={PUBLIC_ROUTES.forgotPassword}
-                className="login-forgot-link"
-              >
+              <Link to={ROUTES.forgotPassword} className="login-forgot-link">
                 Forgot password?
               </Link>
             </div>
@@ -104,10 +186,28 @@ export default function LoginPage(): React.ReactElement {
           </div>
 
           {/* Submit CTA */}
-          <button type="submit" className="login-submit-btn">
-            Sign In
+          <button
+            type="submit"
+            className="login-submit-btn"
+            disabled={isLoading}
+          >
+            {isLoading ? (
+              <div className="login-btn-loading">
+                <span
+                  className="spinner-border spinner-border-sm"
+                  role="status"
+                />
+                <span>Signing in...</span>
+              </div>
+            ) : (
+              "Sign In"
+            )}
           </button>
         </form>
+
+        {/* <div className="login-card-footer">
+          <span>Protected system • Authorized personnel only</span>
+        </div> */}
       </div>
     </div>
   );

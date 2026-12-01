@@ -1,10 +1,6 @@
 /* Custom styling for sonner toast */
 .custom-toaster {
-  font-family:
-    "Inter",
-    system-ui,
-    -apple-system,
-    sans-serif !important;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
 }
 
 .custom-toaster [data-sonner-toast] {
@@ -13,8 +9,8 @@
   -webkit-backdrop-filter: blur(12px) saturate(180%) !important;
   border: 1px solid rgba(255, 255, 255, 0.4) !important;
   border-radius: 14px !important;
-  box-shadow:
-    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.05), 
     0 10px 20px -3px rgba(0, 0, 0, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
   color: #1e293b !important;
@@ -32,8 +28,8 @@
   background: rgba(240, 253, 244, 0.9) !important;
   border: 1px solid rgba(187, 247, 208, 0.7) !important;
   color: #14532d !important;
-  box-shadow:
-    0 4px 6px -1px rgba(20, 83, 45, 0.03),
+  box-shadow: 
+    0 4px 6px -1px rgba(20, 83, 45, 0.03), 
     0 10px 20px -3px rgba(20, 83, 45, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
 }
@@ -47,8 +43,8 @@
   background: rgba(254, 242, 242, 0.9) !important;
   border: 1px solid rgba(254, 226, 226, 0.7) !important;
   color: #7f1d1d !important;
-  box-shadow:
-    0 4px 6px -1px rgba(127, 29, 29, 0.03),
+  box-shadow: 
+    0 4px 6px -1px rgba(127, 29, 29, 0.03), 
     0 10px 20px -3px rgba(127, 29, 29, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
 }
@@ -62,8 +58,8 @@
   background: rgba(240, 249, 255, 0.9) !important;
   border: 1px solid rgba(186, 230, 253, 0.7) !important;
   color: #0c4a6e !important;
-  box-shadow:
-    0 4px 6px -1px rgba(12, 74, 110, 0.03),
+  box-shadow: 
+    0 4px 6px -1px rgba(12, 74, 110, 0.03), 
     0 10px 20px -3px rgba(12, 74, 110, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
 }
@@ -77,8 +73,8 @@
   background: rgba(254, 252, 232, 0.9) !important;
   border: 1px solid rgba(254, 240, 138, 0.7) !important;
   color: #713f12 !important;
-  box-shadow:
-    0 4px 6px -1px rgba(113, 63, 18, 0.03),
+  box-shadow: 
+    0 4px 6px -1px rgba(113, 63, 18, 0.03), 
     0 10px 20px -3px rgba(113, 63, 18, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
 }

@@ -7,5 +7,71 @@ export const PUBLIC_ROUTES = {
 
 export const ROUTES = {
   ...PUBLIC_ROUTES,
-  landingPage: "/landing-page",
-};
+  dashboard: "/admin/dashboard",
+
+  categories: "/admin/categories",
+  addCategory: "/admin/categories/add",
+  editCategory: "/admin/categories/:categoryId/edit",
+
+  variantType: "/admin/variant-type",
+
+  variantOption: "/admin/variant-option",
+  addVariantOption: "/admin/variant-option/add",
+  editVariantOption: "/admin/variant-option/:id/edit",
+
+  orders: "/admin/orders",
+  vendorOrders: "/admin/orders/vendor-wise/:vendorId",
+  vendorOrderDetails: "/admin/orders/vendor-wise/details/:vendorId/:orderId",
+
+  users: "/admin/users",
+  profile: "/admin/profile",
+
+  vendors: "/admin/vendors",
+  vendorCreate: "/admin/vendors/add",
+  vendorEdit: "admin/vendors/:vendorId/edit",
+
+  cartSettings: "/admin/cart-settings",
+  addCartSettings: "/admin/cart-settings/add",
+  editCartSettings: "/admin/cart-settings/:id/edit",
+
+  stores: "/admin/stores",
+  storeDetails: "/admin/store/:storeId/details",
+
+  couponList: "/admin/coupons",
+  addCoupon: "/admin/coupons/add",
+  editCoupon: "/admin/coupons/:id/edit",
+
+  walletSettings: "/admin/wallet-settings",
+  addWalletSetings: "/admin/wallet-settings/add",
+  editWalletSetings: "/admin/wallet-settings/:id/edit",
+
+  faqlist: "/admin/faqs",
+
+  support: "/admin/support",
+} as const;
+
+export const VENDOR_ROUTES = {
+  dashboard: "/vendor/dashboard",
+  profile: "/vendor/profile",
+  support: "/vendor/support",
+
+  products: "/vendor/products",
+  productsNew: "/vendor/products/add",
+  productEdit: "/vendor/products/:productId/edit",
+  productDetails: "/vendor/products/:productId/details",
+
+  stores: "/vendor/stores",
+  addStore: "/vendor/stores/add",
+  editStore: "/vendor/stores/:storeId/edit",
+
+  couponList: "/vendor/coupons",
+  addCoupon: "/vendor/coupons/add",
+  editCoupon: "/vendor/coupons/:id/edit",
+
+  orders: "/vendor/orders",
+  orderDetails: "/vendor/orders/:orderId/details",
+
+  banners: "/vendor/banners",
+  addBanner: "/vendor/banners/add",
+  editBanner: "/vendor/banners/:id/edit",
+} as const;

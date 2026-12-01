@@ -1,0 +1,317 @@
+/* SlotList.css
+   Slot-specific styles only.
+   cl-* classes (cl-actions, cl-icon-btn, cl-icon-btn--danger)
+   come from CategoryList.css — import that file too.
+   ------------------------------------------------------------------ */
+
+/* ── Primary cell: icon box + text ─────────────────────────────────── */
+
+.sl-icon-cell {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  background: #f1f4f8;
+  border: 1px solid #e5e9ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #667685; /* same neutral-dark as cl-thumb-fallback */
+}
+
+.sl-primary-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.sl-name {
+  font-weight: 600;
+  color: #1e2a35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Slot type pill (matches cl-level-tag spirit) ───────────────────── */
+
+.sl-type-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.sl-type-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: capitalize;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #f1f4f8; /* same as cl-level-tag--3 */
+  color: #667685;
+  border: 1px solid #e0e6ec;
+}
+
+/* ── Meta cells: date, time, coords ────────────────────────────────── */
+
+.sl-meta-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: #4a5568;
+  white-space: nowrap;
+}
+
+.sl-meta-icon {
+  color: #a7b1ba; /* same muted tone as cl-thumb-fallback */
+  flex-shrink: 0;
+}
+
+.sl-coords {
+  font-family: "SF Mono", "Fira Mono", "Consolas", monospace;
+  font-size: 0.76rem;
+  color: #5a6a78;
+}
+
+/* ── Status badge (static — never a toggle) ─────────────────────────── */
+
+.sl-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: capitalize;
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.sl-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* available — green */
+.sl-status--available {
+  background: #e6f4ec;
+  color: #1a7a41;
+  border: 1px solid #b6dfc8;
+}
+.sl-status--available .sl-status-dot {
+  background: #1a7a41;
+}
+
+/* booked — amber */
+.sl-status--booked {
+  background: #fff4e0;
+  color: #a05c00;
+  border: 1px solid #f5d28a;
+}
+.sl-status--booked .sl-status-dot {
+  background: #e07800;
+}
+
+/* cancelled — red */
+.sl-status--cancelled {
+  background: #fdf1f1;
+  color: #b03030;
+  border: 1px solid #f0baba;
+}
+.sl-status--cancelled .sl-status-dot {
+  background: #b03030;
+}
+
+/* expired — gray */
+.sl-status--expired {
+  background: #f1f4f8;
+  color: #667685;
+  border: 1px solid #d5dde5;
+}
+.sl-status--expired .sl-status-dot {
+  background: #a7b1ba;
+}
+
+.sl-date-range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sl-date-input {
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #1f2937;
+  background: #f9fafb;
+  outline: none;
+}
+
+.sl-date-input:focus {
+  border-color: #1b3a5c;
+  background: #fff;
+}
+
+.sl-date-sep {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.sl-clear-btn {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #f3f4f6;
+  color: #374151;
+  cursor: pointer;
+}
+
+.sl-clear-btn:hover {
+  background: #e5e7eb;
+}
+
+.sl-cat-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7px; /* matches parent's 8px minus border */
+  display: block;
+}
+
+/* ── Info banner ─────────────────────────────────────────────────── */
+
+.sl-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.sl-banner-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #dbeafe;
+  border: 1px solid #bfdbfe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1d4ed8;
+}
+
+.sl-banner-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.sl-banner-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e3a8a;
+  margin: 0 0 4px;
+  line-height: 1.3;
+}
+
+.sl-banner-desc {
+  font-size: 12.5px;
+  color: #1d4ed8;
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+
+.sl-banner-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sl-banner-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #1e40af;
+  background: #dbeafe;
+  border: 1px solid #bfdbfe;
+  border-radius: 20px;
+  padding: 3px 10px;
+}
+
+.sl-banner-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #93c5fd;
+  font-size: 14px;
+  padding: 2px 4px;
+  line-height: 1;
+}
+
+.sl-banner-close:hover {
+  color: #1d4ed8;
+}
+
+.sl-banner-btn {
+  flex-shrink: 0;
+  align-self: center;
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: 1px solid #1b3a5c;
+  background: #1b3a5c;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px rgba(27, 58, 92, 0.2);
+  transition: all 0.15s ease;
+}
+
+.sl-banner-btn:hover {
+  background: #234a72;
+  border-color: #234a72;
+  box-shadow: 0 4px 10px rgba(27, 58, 92, 0.28);
+  transform: translateY(-1px);
+}
+
+.sl-banner-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  .sl-banner {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sl-icon-cell {
+    width: 30px;
+    height: 30px;
+  }
+}
