@@ -1,17 +1,14 @@
 import { baseApi } from "../../store/api/baseApi";
 import type {
-  GetAdminProfileResponse,
-  GetVendorProfileResponse,
-  UpdateAdminProfilePayload,
-  UpdateAdminProfileResponse,
-  UpdateVendorProfilePayload,
-  UpdateVendorProfileResponse,
+  ProfileResponse,
+  UpdateProfilePayload,
+  UpdateProfileResponse,
 } from "./profileTypes";
 
 export const profileApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     // Admin Profile
-    getAdminProfile: builder.query<GetAdminProfileResponse, void>({
+    getAdminProfile: builder.query<ProfileResponse, void>({
       query: () => ({
         url: "/admin/profile",
         method: "GET",
@@ -23,8 +20,8 @@ export const profileApi = baseApi.injectEndpoints({
     }),
 
     updateAdminProfile: builder.mutation<
-      UpdateAdminProfileResponse,
-      UpdateAdminProfilePayload
+      UpdateProfileResponse,
+      UpdateProfilePayload
     >({
       query: (payload) => ({
         url: "/admin/profile",
@@ -38,7 +35,7 @@ export const profileApi = baseApi.injectEndpoints({
     }),
 
     // Vendor Profile
-    getVendorProfile: builder.query<GetVendorProfileResponse, void>({
+    getVendorProfile: builder.query<ProfileResponse, void>({
       query: () => ({
         url: "/vendor/profile",
         method: "GET",
@@ -50,11 +47,38 @@ export const profileApi = baseApi.injectEndpoints({
     }),
 
     updateVendorProfile: builder.mutation<
-      UpdateVendorProfileResponse,
-      UpdateVendorProfilePayload
+      UpdateProfileResponse,
+      UpdateProfilePayload
     >({
       query: (payload) => ({
         url: "/vendor/profile",
+        method: "PATCH",
+        body: payload,
+      }),
+      extraOptions: {
+        requiresAuth: true,
+      },
+      invalidatesTags: ["Profile"],
+    }),
+
+    // Owner Profile
+    getOwnerProfile: builder.query<ProfileResponse, void>({
+      query: () => ({
+        url: "/owner/profile",
+        method: "GET",
+      }),
+      extraOptions: {
+        requiresAuth: true,
+      },
+      providesTags: ["Profile"],
+    }),
+
+    updateOwnerProfile: builder.mutation<
+      UpdateProfileResponse,
+      UpdateProfilePayload
+    >({
+      query: (payload) => ({
+        url: "/owner/profile",
         method: "PATCH",
         body: payload,
       }),
@@ -71,4 +95,6 @@ export const {
   useUpdateAdminProfileMutation,
   useGetVendorProfileQuery,
   useUpdateVendorProfileMutation,
+  useGetOwnerProfileQuery,
+  useUpdateOwnerProfileMutation,
 } = profileApi;

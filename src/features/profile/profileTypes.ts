@@ -1,5 +1,4 @@
-// Admin Profile
-export interface AdminProfile {
+export interface Profile {
   user_id: string;
   fullName: string;
   email: string;
@@ -7,48 +6,16 @@ export interface AdminProfile {
   phone: string;
   address: string;
   profilePicture: string;
+  code?: string;
 }
 
-export interface GetAdminProfileResponse {
+export interface ProfileResponse {
   success: boolean;
   code: number;
   message: string;
-  data: AdminProfile;
+  data: Profile;
 }
 
-export type UpdateAdminProfilePayload = any;
+export type UpdateProfileResponse = ProfileResponse;
 
-export interface UpdateAdminProfileResponse {
-  success: boolean;
-  code: number;
-  message: string;
-  data: AdminProfile;
-}
-
-// Vendor Profile
-export interface VendorProfile {
-  user_id: string;
-  fullName: string;
-  email: string;
-  phone: string;
-  countryCode?: string;
-  address: string;
-  profilePicture: string;
-  code: string;
-}
-
-export interface GetVendorProfileResponse {
-  success: boolean;
-  code: number;
-  message: string;
-  data: VendorProfile;
-}
-
-export type UpdateVendorProfilePayload = any;
-
-export interface UpdateVendorProfileResponse {
-  success: boolean;
-  code: number;
-  message: string;
-  data: VendorProfile;
-}
+export type UpdateProfilePayload = Partial<Omit<Profile, "user_id">>;

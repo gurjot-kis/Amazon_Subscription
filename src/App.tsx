@@ -1,9 +1,10 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import {
   AdminProtectedRoute,
+  OwnerProtectedRoute,
   VendorProtectedRoute,
 } from "./components/ProtectedRoute";
-import { VENDOR_ROUTES, ROUTES } from "./routes";
+import { VENDOR_ROUTES, ROUTES, OWNER_ROUTES } from "./routes";
 import { CustomToaster } from "./components/common/CustomToaster";
 import "./App.css";
 import DashboardPage from "./pages/admin/DashboardPage";
@@ -49,6 +50,12 @@ import FaqList from "./pages/admin/faq/FaqList";
 import AdminOrderList from "./pages/admin/orders/OrderList";
 import VendorOrders from "./pages/admin/orders/VendorOrders";
 import VendorOrderDetails from "./pages/admin/orders/VendorOrderDetails";
+import OwnerLayout from "./layout/owner/OwnerLayout";
+//Owner pages
+import OwnerDashboard from "./pages/owner/OwnerDashboard";
+import OwnerProfilePage from "./pages/owner/OwnerProfilePage";
+import Subscriptions from "./pages/owner/subscription/Subscriptions";
+import AdminList from "./pages/owner/admin/AdminList";
 
 function App() {
   return (
@@ -60,56 +67,19 @@ function App() {
         <Route path={ROUTES.forgotPassword} element={<ForgotPasswordPage />} />
         <Route path={ROUTES.verifyOtp} element={<VerifyOtpPage />} />
         <Route path={ROUTES.resetPassword} element={<ResetPasswordPage />} />
-        <Route element={<VendorProtectedRoute />}>
-          <Route element={<VendorLayout />}>
-            <Route
-              path={VENDOR_ROUTES.dashboard}
-              element={<VendorDashboardPage />}
-            />
-            <Route
-              path={VENDOR_ROUTES.profile}
-              element={<VendorProfilePage />}
-            />
-            <Route
-              path={VENDOR_ROUTES.support}
-              element={<VendorSupportPage />}
-            />
-            <Route path={VENDOR_ROUTES.products} element={<ProductList />} />
-            <Route path={VENDOR_ROUTES.productsNew} element={<AddProduct />} />
-            <Route path={VENDOR_ROUTES.productEdit} element={<AddProduct />} />
-            <Route
-              path={VENDOR_ROUTES.productDetails}
-              element={<ProductDetails />}
-            />
 
-            <Route path={VENDOR_ROUTES.stores} element={<VendorStoreList />} />
-            <Route path={VENDOR_ROUTES.addStore} element={<AddStore />} />
-            <Route path={VENDOR_ROUTES.editStore} element={<AddStore />} />
-
+        <Route element={<OwnerProtectedRoute />}>
+          <Route element={<OwnerLayout />}>
+            <Route path={OWNER_ROUTES.dashboard} element={<OwnerDashboard />} />
+            <Route path={OWNER_ROUTES.profile} element={<OwnerProfilePage />} />
+            <Route path={OWNER_ROUTES.admin} element={<AdminList />} />
             <Route
-              path={VENDOR_ROUTES.couponList}
-              element={<VendorCouponList />}
+              path={OWNER_ROUTES.subscription}
+              element={<Subscriptions />}
             />
-            <Route
-              path={VENDOR_ROUTES.addCoupon}
-              element={<VendorAddCoupon />}
-            />
-            <Route
-              path={VENDOR_ROUTES.editCoupon}
-              element={<VendorAddCoupon />}
-            />
-
-            <Route path={VENDOR_ROUTES.orders} element={<OrderList />} />
-            <Route
-              path={VENDOR_ROUTES.orderDetails}
-              element={<OrderDetails />}
-            />
-
-            <Route path={VENDOR_ROUTES.banners} element={<BannerList />} />
-            <Route path={VENDOR_ROUTES.addBanner} element={<CreateBanner />} />
-            <Route path={VENDOR_ROUTES.editBanner} element={<CreateBanner />} />
           </Route>
         </Route>
+
         <Route element={<AdminProtectedRoute />}>
           <Route element={<Layout />}>
             <Route path={ROUTES.dashboard} element={<DashboardPage />} />
@@ -173,6 +143,57 @@ function App() {
             />
 
             <Route path={ROUTES.support} element={<SupportPage />} />
+          </Route>
+        </Route>
+
+        <Route element={<VendorProtectedRoute />}>
+          <Route element={<VendorLayout />}>
+            <Route
+              path={VENDOR_ROUTES.dashboard}
+              element={<VendorDashboardPage />}
+            />
+            <Route
+              path={VENDOR_ROUTES.profile}
+              element={<VendorProfilePage />}
+            />
+            <Route
+              path={VENDOR_ROUTES.support}
+              element={<VendorSupportPage />}
+            />
+            <Route path={VENDOR_ROUTES.products} element={<ProductList />} />
+            <Route path={VENDOR_ROUTES.productsNew} element={<AddProduct />} />
+            <Route path={VENDOR_ROUTES.productEdit} element={<AddProduct />} />
+            <Route
+              path={VENDOR_ROUTES.productDetails}
+              element={<ProductDetails />}
+            />
+
+            <Route path={VENDOR_ROUTES.stores} element={<VendorStoreList />} />
+            <Route path={VENDOR_ROUTES.addStore} element={<AddStore />} />
+            <Route path={VENDOR_ROUTES.editStore} element={<AddStore />} />
+
+            <Route
+              path={VENDOR_ROUTES.couponList}
+              element={<VendorCouponList />}
+            />
+            <Route
+              path={VENDOR_ROUTES.addCoupon}
+              element={<VendorAddCoupon />}
+            />
+            <Route
+              path={VENDOR_ROUTES.editCoupon}
+              element={<VendorAddCoupon />}
+            />
+
+            <Route path={VENDOR_ROUTES.orders} element={<OrderList />} />
+            <Route
+              path={VENDOR_ROUTES.orderDetails}
+              element={<OrderDetails />}
+            />
+
+            <Route path={VENDOR_ROUTES.banners} element={<BannerList />} />
+            <Route path={VENDOR_ROUTES.addBanner} element={<CreateBanner />} />
+            <Route path={VENDOR_ROUTES.editBanner} element={<CreateBanner />} />
           </Route>
         </Route>
         <Route path="*" element={<Navigate to={ROUTES.login} replace />} />

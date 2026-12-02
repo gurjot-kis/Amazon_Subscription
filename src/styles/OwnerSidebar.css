@@ -1,0 +1,474 @@
+/* ==========================================================================
+   Owner Sidebar Stylesheet - Dark Executive Edition (.own-sb-* prefix)
+   ========================================================================== */
+
+.own-sb-root {
+  width: 280px;
+  min-height: 100vh;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  flex-shrink: 0;
+  z-index: 1040;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(
+      circle at 18% 0%,
+      rgba(245, 158, 11, 0.11),
+      transparent 34%
+    ),
+    linear-gradient(180deg, #090d16 0%, #0c121e 55%, #080b12 100%);
+  color: #94a3b8;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 12px 0 36px -16px rgba(0, 0, 0, 0.7);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Mobile Backdrop */
+.own-sb-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.72);
+  backdrop-filter: blur(6px);
+  z-index: 1030;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.own-sb-backdrop.own-sb-backdrop-show {
+  display: block;
+  opacity: 1;
+}
+
+/* Brand Header */
+.own-sb-header {
+  height: 70px;
+  padding: 0 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.own-sb-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.78rem;
+  user-select: none;
+}
+
+.own-sb-brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #fbbf24 0%, #d97706 100%);
+  color: #090d16;
+  box-shadow:
+    0 8px 20px -4px rgba(245, 158, 11, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+.own-sb-brand-text-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.own-sb-brand-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #f8fafc;
+  letter-spacing: -0.02em;
+}
+
+.own-sb-brand-title span {
+  background: linear-gradient(90deg, #fcd34d, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.own-sb-brand-badge {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #fbbf24;
+  opacity: 0.85;
+  margin-top: 3px;
+}
+
+.own-sb-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.own-sb-close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* Glassmorphic Owner Profile Card */
+.own-sb-profile-card {
+  margin: 1rem 1rem 0.4rem;
+  padding: 0.9rem;
+  border-radius: 15px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.055) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  border: 1px solid rgba(251, 191, 36, 0.18);
+  box-shadow:
+    0 10px 24px -10px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.own-sb-avatar-box {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.own-sb-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1.5px solid rgba(251, 191, 36, 0.65);
+}
+
+.own-sb-avatar-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border: 1.5px solid rgba(251, 191, 36, 0.55);
+  color: #fbbf24;
+  font-weight: 800;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.own-sb-online-dot {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #10b981;
+  border: 2px solid #0b101b;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.75);
+}
+
+.own-sb-profile-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.own-sb-profile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.own-sb-profile-name {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.own-sb-role-pill {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  flex-shrink: 0;
+}
+
+.own-sb-profile-sub {
+  margin: 3px 0 0;
+  font-size: 0.72rem;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Scrollable Navigation Area */
+.own-sb-nav-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.75rem 0.9rem 1rem;
+}
+
+.own-sb-nav-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.own-sb-nav-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+}
+
+.own-sb-section-label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: #64748b;
+  padding: 0.45rem 0.75rem 0.55rem;
+}
+
+.own-sb-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+/* Nav Item Button */
+.own-sb-nav-btn {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.68rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.own-sb-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.06);
+  color: #f1f5f9;
+  transform: translateX(2px);
+}
+
+.own-sb-nav-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.03);
+  color: #64748b;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.own-sb-nav-btn:hover .own-sb-nav-icon {
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+}
+
+.own-sb-nav-label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Active Leaf Item - Champagne Gold Executive Glow */
+.own-sb-nav-btn.own-sb-active {
+  background: linear-gradient(
+    90deg,
+    rgba(245, 158, 11, 0.18) 0%,
+    rgba(217, 119, 6, 0.07) 100%
+  );
+  border-color: rgba(251, 191, 36, 0.34);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow:
+    0 8px 20px -10px rgba(245, 158, 11, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: none;
+}
+
+.own-sb-nav-btn.own-sb-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 3.5px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.8);
+}
+
+.own-sb-nav-btn.own-sb-active .own-sb-nav-icon {
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  color: #090d16;
+  box-shadow: 0 4px 10px -2px rgba(245, 158, 11, 0.45);
+}
+
+/* Parent Dropdown Item */
+.own-sb-parent-btn {
+  justify-content: space-between;
+}
+
+.own-sb-parent-btn.own-sb-parent-open-active {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(251, 191, 36, 0.22);
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.own-sb-parent-btn.own-sb-parent-open-active .own-sb-nav-icon {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+
+.own-sb-chevron {
+  color: #64748b;
+  transition:
+    transform 0.22s ease,
+    color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.own-sb-chevron.own-sb-chevron-rotated {
+  transform: rotate(180deg);
+  color: #fbbf24;
+}
+
+/* Submenu */
+.own-sb-submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  margin: 0.3rem 0 0.35rem 1.35rem;
+  padding-left: 0.8rem;
+  border-left: 1px solid rgba(251, 191, 36, 0.22);
+}
+
+.own-sb-sub-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.52rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.own-sb-sub-btn:hover {
+  background: rgba(255, 255, 255, 0.045);
+  color: #f8fafc;
+}
+
+.own-sb-sub-icon {
+  display: flex;
+  align-items: center;
+  color: #64748b;
+  transition: color 0.16s ease;
+}
+
+.own-sb-sub-btn:hover .own-sb-sub-icon {
+  color: #fbbf24;
+}
+
+.own-sb-sub-btn.own-sb-sub-active {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(251, 191, 36, 0.28);
+  color: #fcd34d;
+  font-weight: 600;
+}
+
+.own-sb-sub-btn.own-sb-sub-active .own-sb-sub-icon {
+  color: #fbbf24;
+}
+
+/* Footer / Sign Out */
+.own-sb-footer {
+  padding: 0.9rem 0.95rem 1.05rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(5, 8, 15, 0.55);
+}
+
+.own-sb-logout-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.68rem 0.9rem;
+  border-radius: 11px;
+  border: 1px solid rgba(248, 113, 113, 0.22);
+  background: rgba(239, 68, 68, 0.08);
+  color: #fca5a5;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.own-sb-logout-btn:hover {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(248, 113, 113, 0.42);
+  color: #ffffff;
+  box-shadow: 0 6px 18px -6px rgba(239, 68, 68, 0.45);
+}
+
+/* Responsive Drawer Behavior */
+@media (max-width: 991.98px) {
+  .own-sb-root {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    transform: translateX(-100%);
+  }
+
+  .own-sb-root.own-sb-open {
+    transform: translateX(0);
+  }
+}

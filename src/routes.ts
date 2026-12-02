@@ -75,3 +75,14 @@ export const VENDOR_ROUTES = {
   addBanner: "/vendor/banners/add",
   editBanner: "/vendor/banners/:id/edit",
 } as const;
+
+export const OWNER_ROUTES = {
+  dashboard: "/owner/dashboard",
+  profile: "/owner/profile",
+
+  admin: "/owner/admin/list",
+  addAdmin: "/owner/admin/add",
+  editAdmin: "/owner/admin/:id/edit",
+
+  subscription: "/owner/subscription/list",
+};
