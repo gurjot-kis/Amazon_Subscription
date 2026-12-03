@@ -56,6 +56,7 @@ import OwnerDashboard from "./pages/owner/OwnerDashboard";
 import OwnerProfilePage from "./pages/owner/OwnerProfilePage";
 import Subscriptions from "./pages/owner/subscription/Subscriptions";
 import AdminList from "./pages/owner/admin/AdminList";
+import CreateAdmin from "./pages/owner/admin/CreateAdmin";
 
 function App() {
   return (
@@ -73,6 +74,8 @@ function App() {
             <Route path={OWNER_ROUTES.dashboard} element={<OwnerDashboard />} />
             <Route path={OWNER_ROUTES.profile} element={<OwnerProfilePage />} />
             <Route path={OWNER_ROUTES.admin} element={<AdminList />} />
+            <Route path={OWNER_ROUTES.addAdmin} element={<CreateAdmin />} />
+            <Route path={OWNER_ROUTES.editAdmin} element={<CreateAdmin />} />
             <Route
               path={OWNER_ROUTES.subscription}
               element={<Subscriptions />}

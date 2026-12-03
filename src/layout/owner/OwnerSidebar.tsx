@@ -75,7 +75,7 @@ const OWNER_NAV_ITEMS: OwnerNavItem[] = [
     id: "owner-admins",
     label: "Admins",
     path: OWNER_ROUTES.admin,
-    activePaths: [OWNER_ROUTES.admin],
+    activePaths: [OWNER_ROUTES.admin, OWNER_ROUTES.addAdmin, "/owner/admin/"],
     icon: <LuShieldCheck size={20} />,
   },
   {
