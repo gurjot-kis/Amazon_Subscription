@@ -57,6 +57,11 @@ import OwnerProfilePage from "./pages/owner/OwnerProfilePage";
 import Subscriptions from "./pages/owner/subscription/Subscriptions";
 import AdminList from "./pages/owner/admin/AdminList";
 import CreateAdmin from "./pages/owner/admin/CreateAdmin";
+import PlanDurations from "./pages/owner/planDuration/PlanDurations";
+import AddPlanDuration from "./pages/owner/planDuration/AddPlanDuration";
+import Plans from "./pages/owner/plans/Plans";
+import AddPlan from "./pages/owner/plans/AddPlan";
+import SubscriptionPage from "./pages/admin/subscription/SubscriptionPage";
 
 function App() {
   return (
@@ -80,6 +85,22 @@ function App() {
               path={OWNER_ROUTES.subscription}
               element={<Subscriptions />}
             />
+            <Route
+              path={OWNER_ROUTES.planDuration}
+              element={<PlanDurations />}
+            />
+            <Route
+              path={OWNER_ROUTES.addPlanDuration}
+              element={<AddPlanDuration />}
+            />
+            <Route
+              path={OWNER_ROUTES.editPlanDuration}
+              element={<AddPlanDuration />}
+            />
+
+            <Route path={OWNER_ROUTES.plans} element={<Plans />} />
+            <Route path={OWNER_ROUTES.addPlan} element={<AddPlan />} />
+            <Route path={OWNER_ROUTES.editPlan} element={<AddPlan />} />
           </Route>
         </Route>
 
@@ -144,6 +165,8 @@ function App() {
               path={ROUTES.vendorOrderDetails}
               element={<VendorOrderDetails />}
             />
+
+            <Route path={ROUTES.subscriptions} element={<SubscriptionPage />} />
 
             <Route path={ROUTES.support} element={<SupportPage />} />
           </Route>

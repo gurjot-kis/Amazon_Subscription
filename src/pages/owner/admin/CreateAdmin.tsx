@@ -339,7 +339,7 @@ export default function CreateAdmin(): React.ReactElement {
         <button
           type="button"
           className="adm-back-btn"
-          onClick={() => navigate("/owner/admins")}
+          onClick={() => navigate("/owner/admin/list")}
         >
           Back to Admins
         </button>
@@ -366,7 +366,7 @@ export default function CreateAdmin(): React.ReactElement {
         <button
           type="button"
           className="adm-back-btn"
-          onClick={() => navigate("/owner/admins")}
+          onClick={() => navigate("/owner/admin/list")}
         >
           <MdArrowBack size={18} /> Back to Admins
         </button>
@@ -754,7 +754,7 @@ export default function CreateAdmin(): React.ReactElement {
                 <button
                   type="button"
                   className="adm-back-btn"
-                  onClick={() => navigate("/owner/admins")}
+                  onClick={() => navigate("/owner/admin/list")}
                   disabled={isSubmitting}
                 >
                   Cancel

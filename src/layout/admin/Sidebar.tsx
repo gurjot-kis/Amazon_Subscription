@@ -3,14 +3,12 @@ import { useNavigate, useLocation } from "react-router-dom";
 import {
   LuLayoutDashboard,
   LuStore,
-  // LuUsers,
   LuUserRound,
   LuFolderTree,
-  // LuPackage,
-  // LuShoppingBag,
   LuLogOut,
   LuX,
   LuChevronDown,
+  LuChevronRight,
   LuListChecks,
   LuShoppingCart,
   LuContactRound,
@@ -20,7 +18,9 @@ import {
   LuUsers,
   LuCircleHelp,
   LuPackage,
+  LuCrown,
 } from "react-icons/lu";
+import { MdLayers, MdTune } from "react-icons/md";
 
 import { getStoredUser, clearAuthSession } from "../../utils/auth";
 import { resolveMediaUrl } from "../../config/api";
@@ -30,7 +30,6 @@ import "../../styles/Sidebar.css";
 import { logout } from "../../features/auth/authSlice";
 import { baseApi } from "../../store/api/baseApi";
 import { useDispatch } from "react-redux";
-import { MdLayers, MdTune } from "react-icons/md";
 
 interface NavSubItem {
   id: string;
@@ -91,13 +90,6 @@ const NAV_ITEMS: NavItem[] = [
     activePaths: [ROUTES.stores],
     icon: <LuStore size={20} />,
   },
-  // {
-  //   id: "Users",
-  //   label: "Users",
-  //   path: ROUTES.users,
-  //   activePaths: [ROUTES.users],
-  //   icon: <LuUsers size={20} />,
-  // },
   {
     id: "Category",
     label: "Categories",
@@ -126,7 +118,6 @@ const NAV_ITEMS: NavItem[] = [
       },
     ],
   },
-
   {
     id: "settings",
     label: "Settings",
@@ -148,7 +139,6 @@ const NAV_ITEMS: NavItem[] = [
       },
     ],
   },
-
   {
     id: "Orders",
     label: "Orders",
@@ -156,7 +146,6 @@ const NAV_ITEMS: NavItem[] = [
     activePaths: [ROUTES.orders],
     icon: <LuPackage size={20} />,
   },
-
   {
     id: "Coupons",
     label: "Coupons",
@@ -164,7 +153,6 @@ const NAV_ITEMS: NavItem[] = [
     activePaths: [ROUTES.couponList],
     icon: <LuTicketPercent size={20} />,
   },
-
   {
     id: "FAQs",
     label: "FAQs",
@@ -172,14 +160,6 @@ const NAV_ITEMS: NavItem[] = [
     activePaths: [ROUTES.faqlist],
     icon: <LuCircleHelp size={20} />,
   },
-
-  // {
-  //   id: "Support",
-  //   label: "Support",
-  //   path: ROUTES.support,
-  //   activePaths: [ROUTES.support],
-  //   icon: <LuLifeBuoy size={20} />,
-  // },
 ];
 
 export default function Sidebar(): React.ReactElement {
@@ -190,6 +170,11 @@ export default function Sidebar(): React.ReactElement {
   const { isSidebarOpen, setIsSidebarOpen } = useLayout();
 
   const [openMenus, setOpenMenus] = useState<Record<string, boolean>>({});
+
+  // Adjust this route key if named differently in your ROUTES config
+  const subscriptionPath =
+    (ROUTES as Record<string, string>).subscriptions || "/admin/subscriptions";
+  const isSubscriptionActive = pathname.startsWith(subscriptionPath);
 
   useEffect(() => {
     NAV_ITEMS.forEach((item) => {
@@ -272,6 +257,30 @@ export default function Sidebar(): React.ReactElement {
           </div>
         </div>
 
+        {/* Dark Gold Subscription Highlight Card */}
+        <div className="sidebar-subscription-section">
+          <button
+            type="button"
+            className={`sidebar-subscription-card ${
+              isSubscriptionActive ? "sidebar-subscription-card-active" : ""
+            }`}
+            onClick={() => handleNavClick(subscriptionPath)}
+          >
+            <div className="sidebar-subscription-icon-box">
+              <LuCrown size={20} />
+            </div>
+            <div className="sidebar-subscription-content">
+              <span className="sidebar-subscription-title">Subscriptions</span>
+              <span className="sidebar-subscription-subtitle">
+                Manage plans & billing
+              </span>
+            </div>
+            <span className="sidebar-subscription-chevron">
+              <LuChevronRight size={15} />
+            </span>
+          </button>
+        </div>
+
         {/* Navigation Section */}
         <div className="sidebar-nav-wrapper">
           <span className="sidebar-nav-heading">Main Navigation</span>
@@ -332,7 +341,6 @@ export default function Sidebar(): React.ReactElement {
                 );
               }
 
-              // Standard Item
               const isActive = item.activePaths?.some((p) =>
                 pathname.startsWith(p),
               );

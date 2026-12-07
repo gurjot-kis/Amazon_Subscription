@@ -1,0 +1,191 @@
+.plans-page {
+  width: 100%;
+}
+
+.plans-page .dt-table tbody tr {
+  transition: background-color 0.16s ease;
+}
+
+.plans-page .dt-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.plans-name-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.plans-name-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.plans-name {
+  font-weight: 600;
+  color: #0f172a;
+  font-size: 0.92rem;
+  letter-spacing: -0.01em;
+}
+
+.plans-slug {
+  font-size: 0.76rem;
+  color: #64748b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.plans-subtext {
+  font-size: 0.76rem;
+  color: #64748b;
+}
+
+.plans-recommended-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background-color: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+/* Package Type Badges: Admin vs Vendor */
+.plans-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  line-height: 1;
+}
+
+.plans-type-badge--admin {
+  background-color: #eef2ff;
+  color: #3730a3;
+  border-color: #c7d2fe;
+}
+
+.plans-type-badge--vendor {
+  background-color: #f0fdfa;
+  color: #115e59;
+  border-color: #99f6e4;
+}
+
+.plans-type-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+/* Duration Chip */
+.plans-duration-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.plans-icon {
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+/* Pricing Display */
+.plans-price-wrapper {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+.plans-price-current {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.plans-price-compare {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+/* Features Count Pill */
+.plans-features-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Status & Actions */
+.plans-status-wrapper {
+  display: inline-flex;
+  align-items: center;
+}
+
+.plans-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.plans-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  cursor: pointer;
+  transition:
+    transform 0.14s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.plans-action-btn:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 6px rgba(15, 23, 42, 0.06);
+}
+
+.plans-action-btn--edit:hover {
+  border-color: #93c5fd;
+  background-color: #eff6ff;
+}
+
+.plans-action-btn--delete:hover {
+  border-color: #fca5a5;
+  background-color: #fef2f2;
+}

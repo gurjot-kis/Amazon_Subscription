@@ -47,6 +47,8 @@ export const ROUTES = {
 
   faqlist: "/admin/faqs",
 
+  subscriptions: "/admin/plans",
+
   support: "/admin/support",
 } as const;
 
@@ -85,4 +87,12 @@ export const OWNER_ROUTES = {
   editAdmin: "/owner/admin/:id/edit",
 
   subscription: "/owner/subscription/list",
+
+  plans: "/owner/plans",
+  addPlan: "/owner/plans/add",
+  editPlan: "/owner/plans/:id/edit",
+
+  planDuration: "/owner/plan-durations/list",
+  addPlanDuration: "/owner/plan-durations/add",
+  editPlanDuration: "/owner/plan-durations/:id/edit",
 };

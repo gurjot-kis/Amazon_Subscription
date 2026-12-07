@@ -22,6 +22,8 @@ import {
   LuCreditCard,
   LuUserCog,
   LuShieldCheck,
+  LuCalendarClock,
+  LuGem,
 } from "react-icons/lu";
 import { MdLayers, MdTune } from "react-icons/md";
 
@@ -84,6 +86,24 @@ const OWNER_NAV_ITEMS: OwnerNavItem[] = [
     path: OWNER_ROUTES.subscription,
     activePaths: [OWNER_ROUTES.subscription],
     icon: <LuCrown size={20} />,
+  },
+  {
+    id: "owner-plans",
+    label: "Plans",
+    path: OWNER_ROUTES.plans,
+    activePaths: [OWNER_ROUTES.plans, OWNER_ROUTES.addPlan, "/owner/plans/"],
+    icon: <LuGem size={20} />,
+  },
+  {
+    id: "owner-plan-durations",
+    label: "Plan Durations",
+    path: OWNER_ROUTES.planDuration,
+    activePaths: [
+      OWNER_ROUTES.planDuration,
+      OWNER_ROUTES.addPlanDuration,
+      "/owner/plan-duration/",
+    ],
+    icon: <LuCalendarClock size={20} />,
   },
 ];
 

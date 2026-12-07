@@ -1,0 +1,195 @@
+.plan-duration-page {
+  width: 100%;
+}
+
+.plan-duration-page .dt-table tbody tr {
+  transition: background-color 0.16s ease;
+}
+
+.plan-duration-page .dt-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.plan-duration-name-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.plan-duration-name {
+  font-weight: 600;
+  color: #0f172a;
+  font-size: 0.92rem;
+  letter-spacing: -0.01em;
+}
+
+.plan-duration-subtext {
+  font-size: 0.76rem;
+  color: #64748b;
+}
+
+/* Type Badges: Day, Month, Year */
+.plan-duration-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid transparent;
+  line-height: 1;
+}
+
+.plan-duration-type-badge--day {
+  background-color: #fffbeb;
+  color: #b45309;
+  border-color: #fde68a;
+}
+
+.plan-duration-type-badge--month {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+.plan-duration-type-badge--year {
+  background-color: #f5f3ff;
+  color: #6d28d9;
+  border-color: #ddd6fe;
+}
+
+.plan-duration-type-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+/* Breakdown Cell */
+.plan-duration-breakdown-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #334155;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.plan-duration-icon {
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+/* Totals Metric Pills */
+/* Totals Metric Pills */
+.plan-duration-totals-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.plan-duration-total-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.plan-duration-total-pill--months {
+  background-color: #eef2ff;
+  border-color: #c7d2fe;
+}
+
+.plan-duration-total-pill--months .plan-duration-total-value {
+  color: #3730a3;
+}
+
+.plan-duration-total-pill--months .plan-duration-total-unit {
+  color: #4f46e5;
+}
+
+.plan-duration-total-pill--days {
+  background-color: #f0fdfa;
+  border-color: #99f6e4;
+}
+
+.plan-duration-total-pill--days .plan-duration-total-value {
+  color: #115e59;
+}
+
+.plan-duration-total-pill--days .plan-duration-total-unit {
+  color: #0d9488;
+}
+
+.plan-duration-total-value {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-duration-total-unit {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Status & Actions */
+.plan-duration-status-wrapper {
+  display: inline-flex;
+  align-items: center;
+}
+
+.plan-duration-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.plan-duration-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  cursor: pointer;
+  transition:
+    transform 0.14s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.plan-duration-action-btn:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 6px rgba(15, 23, 42, 0.06);
+}
+
+.plan-duration-action-btn--edit:hover {
+  border-color: #93c5fd;
+  background-color: #eff6ff;
+}
+
+.plan-duration-action-btn--delete:hover {
+  border-color: #fca5a5;
+  background-color: #fef2f2;
+}

@@ -1,0 +1,468 @@
+/* ==========================================================================
+   Subscription Page — Clean Light SaaS + Blue Recommended Accent
+   ========================================================================== */
+
+.sub-page {
+  --sub-ink: #0f172a;
+  --sub-muted: #64748b;
+  --sub-line: #e2e8f0;
+  --sub-line-hover: #cbd5e1;
+  --sub-surface: #ffffff;
+  --sub-surface-soft: #f8fafc;
+  --sub-blue: #2563eb;
+  --sub-blue-dark: #1d4ed8;
+  --sub-blue-soft: #eff6ff;
+  --sub-blue-border: rgba(37, 99, 235, 0.45);
+  --sub-green: #15803d;
+  --sub-green-bg: #dcfce7;
+
+  padding: 28px 28px 64px;
+  max-width: 1220px;
+  margin: 0 auto;
+  color: var(--sub-ink);
+}
+
+/* ---------- Responsive Grid ---------- */
+
+.sub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+  padding-top: 8px;
+}
+
+@media (max-width: 1023.98px) {
+  .sub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .sub-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+/* ---------- Plan Card (Light & Clean) ---------- */
+
+.sub-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 26px 24px 24px;
+  background: var(--sub-surface);
+  border: 1px solid var(--sub-line);
+  border-radius: 18px;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 24px -8px rgba(15, 23, 42, 0.06);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sub-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--sub-line-hover);
+  box-shadow:
+    0 4px 12px rgba(15, 23, 42, 0.05),
+    0 18px 34px -10px rgba(15, 23, 42, 0.1);
+}
+
+/* ---------- Recommended Card (Light + Royal Blue Highlight) ---------- */
+
+.sub-card--recommended {
+  background: linear-gradient(180deg, #f5f9ff 0%, #ffffff 34%);
+  border: 1.5px solid var(--sub-blue-border);
+  box-shadow:
+    0 12px 28px -8px rgba(37, 99, 235, 0.16),
+    0 0 0 3px rgba(37, 99, 235, 0.07);
+}
+
+.sub-card--recommended:hover {
+  border-color: var(--sub-blue);
+  box-shadow:
+    0 18px 36px -8px rgba(37, 99, 235, 0.22),
+    0 0 0 4px rgba(37, 99, 235, 0.11);
+}
+
+.sub-card__ribbon {
+  position: absolute;
+  top: -12px;
+  left: 20px;
+}
+
+/* ---------- Selected State ---------- */
+
+.sub-card--selected {
+  border-color: var(--sub-blue) !important;
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.18),
+    0 14px 28px -8px rgba(37, 99, 235, 0.16) !important;
+}
+
+/* ---------- Card Header ---------- */
+
+.sub-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sub-card--recommended .sub-card__head {
+  padding-top: 4px;
+}
+
+.sub-card__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sub-card__name {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--sub-ink);
+}
+
+.sub-card__duration {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--sub-muted);
+}
+
+/* ---------- Pricing Box ---------- */
+
+.sub-card__pricing {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 86px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--sub-surface-soft);
+  border: 1px solid #eef2f6;
+}
+
+.sub-card--recommended .sub-card__pricing {
+  background: var(--sub-blue-soft);
+  border-color: #dbeafe;
+}
+
+.sub-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+
+.sub-price__amount {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  color: var(--sub-ink);
+}
+
+.sub-price__period {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--sub-muted);
+}
+
+.sub-card__sub-price {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: var(--sub-muted);
+}
+
+.sub-price__compare-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sub-price__compare {
+  color: #94a3b8;
+  text-decoration-thickness: 1.5px;
+}
+
+.sub-price__monthly {
+  font-size: 0.8rem;
+  color: var(--sub-muted);
+}
+
+/* ---------- Modern Badges ---------- */
+
+.sub-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.sub-badge--recommended {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.sub-badge--value {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: var(--sub-blue-dark);
+}
+
+.sub-badge--save {
+  background: var(--sub-green-bg);
+  color: var(--sub-green);
+}
+
+/* ---------- Features ---------- */
+
+.sub-features {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 2px 0 0;
+  list-style: none;
+}
+
+.sub-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 0.89rem;
+  line-height: 1.42;
+  color: var(--sub-ink);
+}
+
+.sub-feature__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  overflow: hidden;
+}
+
+.sub-card--recommended .sub-feature__icon {
+  background: #dbeafe;
+  border-color: #bfdbfe;
+}
+
+.sub-feature__icon img {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
+
+.sub-feature__icon--fallback {
+  color: var(--sub-blue);
+}
+
+.sub-feature__text {
+  display: flex;
+  flex-direction: column;
+  padding-top: 2px;
+}
+
+.sub-feature__info {
+  margin-top: 2px;
+  font-size: 0.77rem;
+  color: var(--sub-muted);
+}
+
+/* ---------- CTA Buttons ---------- */
+
+.sub-card__cta {
+  width: 100%;
+  padding: 12px 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 11px;
+  background: #ffffff;
+  color: var(--sub-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.14s ease;
+}
+
+.sub-card__cta:hover {
+  background: var(--sub-ink);
+  border-color: var(--sub-ink);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+}
+
+.sub-card__cta:active {
+  transform: scale(0.99);
+}
+
+.sub-card--recommended .sub-card__cta {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  border-color: var(--sub-blue);
+  color: #ffffff;
+  box-shadow: 0 6px 18px -4px rgba(37, 99, 235, 0.4);
+}
+
+.sub-card--recommended .sub-card__cta:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  border-color: var(--sub-blue-dark);
+  box-shadow: 0 8px 22px -4px rgba(29, 78, 216, 0.48);
+}
+
+.sub-card--selected .sub-card__cta {
+  background: var(--sub-blue);
+  border-color: var(--sub-blue);
+  color: #ffffff;
+}
+
+.sub-card__cta:focus-visible,
+.sub-state__btn:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.45);
+  outline-offset: 2px;
+}
+
+/* ---------- Skeleton ---------- */
+
+.sub-card--skeleton {
+  gap: 16px;
+}
+
+.sub-skel {
+  border-radius: 10px;
+  background: linear-gradient(90deg, #eef2f7 25%, #f8fafc 50%, #eef2f7 75%);
+  background-size: 200% 100%;
+  animation: sub-shimmer 1.4s ease-in-out infinite;
+}
+
+.sub-skel--title {
+  width: 48%;
+  height: 22px;
+}
+
+.sub-skel--price {
+  width: 100%;
+  height: 78px;
+}
+
+.sub-skel--line {
+  height: 15px;
+}
+
+.sub-skel--btn {
+  height: 44px;
+  margin-top: auto;
+}
+
+@keyframes sub-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------- Error / Empty State ---------- */
+
+.sub-state {
+  max-width: 440px;
+  padding: 36px 28px;
+  border: 1px dashed var(--sub-line-hover);
+  border-radius: 16px;
+  background: var(--sub-surface);
+  box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.06);
+}
+
+.sub-state__title {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.sub-state__text {
+  margin: 0 0 20px;
+  font-size: 0.9rem;
+  color: var(--sub-muted);
+}
+
+.sub-state__btn {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--sub-blue);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sub-state__btn:hover:not(:disabled) {
+  background: var(--sub-blue-dark);
+}
+
+.sub-state__btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* ---------- Small Screens ---------- */
+
+@media (max-width: 639.98px) {
+  .sub-page {
+    padding: 20px 16px 44px;
+  }
+
+  .sub-card {
+    padding: 22px 18px 20px;
+    border-radius: 16px;
+  }
+
+  .sub-price__amount {
+    font-size: 1.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sub-card,
+  .sub-card__cta,
+  .sub-skel {
+    transition: none;
+    animation: none;
+  }
+}
