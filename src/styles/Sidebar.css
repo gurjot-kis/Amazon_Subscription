@@ -429,6 +429,50 @@
   color: #60a5fa !important;
 }
 
+/* Locked / Blurred Non-Subscription Menu Items */
+.sidebar-nav-locked {
+  position: relative;
+  user-select: none;
+}
+
+.sidebar-item-blurred {
+  filter: blur(2.2px) saturate(0.65);
+  opacity: 0.48;
+  cursor: not-allowed;
+  pointer-events: none;
+  transition:
+    filter 220ms ease,
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
+.sidebar-nav-locked:hover .sidebar-item-blurred {
+  filter: blur(1.4px) saturate(0.8);
+  opacity: 0.62;
+}
+
+.sidebar-lock-pill {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  color: #e5be52;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  flex-shrink: 0;
+}
+
+/* Keep Subscription Highlight Card Crisp & Elevated */
+.sidebar-subscription-section {
+  position: relative;
+  z-index: 2;
+}
+
 /* Responsive Rules */
 @media (max-width: 991.98px) {
   .sidebar-container {

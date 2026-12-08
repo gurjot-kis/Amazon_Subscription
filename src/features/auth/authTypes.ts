@@ -35,6 +35,11 @@ export interface User {
   createdAt: string;
   updatedAt: string;
   token: string;
+
+  isSubscribed: boolean;
+  subscriptionExpiresAt: string | null;
+  activePackageId: string | null;
+  activeSubscriptionPaymentId: string | null;
 }
 
 export interface ApiResponse<T> {

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import {
   LuLayoutDashboard,
   LuStore,
@@ -19,6 +20,7 @@ import {
   LuCircleHelp,
   LuPackage,
   LuCrown,
+  LuLock,
 } from "react-icons/lu";
 import { MdLayers, MdTune } from "react-icons/md";
 
@@ -29,7 +31,7 @@ import { useLayout } from "../LayoutContext";
 import "../../styles/Sidebar.css";
 import { logout } from "../../features/auth/authSlice";
 import { baseApi } from "../../store/api/baseApi";
-import { useDispatch } from "react-redux";
+import type { RootState } from "../../store/store";
 
 interface NavSubItem {
   id: string;
@@ -52,6 +54,7 @@ interface StoredUser {
   name?: string;
   email?: string;
   profilePicture?: string;
+  isSubscribed?: boolean;
 }
 
 const NAV_ITEMS: NavItem[] = [
@@ -169,14 +172,21 @@ export default function Sidebar(): React.ReactElement {
   const { pathname } = useLocation();
   const { isSidebarOpen, setIsSidebarOpen } = useLayout();
 
+  const reduxSubscribed = useSelector(
+    (state: RootState) => state.subscription?.isSubscribed,
+  );
+  const isSubscribed = Boolean(reduxSubscribed ?? user?.isSubscribed ?? false);
+  const isLocked = !isSubscribed;
+
   const [openMenus, setOpenMenus] = useState<Record<string, boolean>>({});
 
-  // Adjust this route key if named differently in your ROUTES config
   const subscriptionPath =
-    (ROUTES as Record<string, string>).subscriptions || "/admin/subscriptions";
+    (ROUTES as Record<string, string>).subscriptions || "/admin/plans";
   const isSubscriptionActive = pathname.startsWith(subscriptionPath);
 
   useEffect(() => {
+    if (isLocked) return;
+
     NAV_ITEMS.forEach((item) => {
       if (item.children) {
         const isChildActive = item.children.some((child) =>
@@ -187,13 +197,28 @@ export default function Sidebar(): React.ReactElement {
         }
       }
     });
-  }, [pathname]);
+  }, [pathname, isLocked]);
 
   const toggleSubMenu = (menuId: string) => {
+    if (isLocked) {
+      navigate(subscriptionPath);
+      if (window.innerWidth < 992) {
+        setIsSidebarOpen(false);
+      }
+      return;
+    }
     setOpenMenus((prev) => ({ ...prev, [menuId]: !prev[menuId] }));
   };
 
   const handleNavClick = (path: string) => {
+    if (isLocked && path !== subscriptionPath) {
+      navigate(subscriptionPath);
+      if (window.innerWidth < 992) {
+        setIsSidebarOpen(false);
+      }
+      return;
+    }
+
     navigate(path);
     if (window.innerWidth < 992) {
       setIsSidebarOpen(false);
@@ -257,7 +282,7 @@ export default function Sidebar(): React.ReactElement {
           </div>
         </div>
 
-        {/* Dark Gold Subscription Highlight Card */}
+        {/* Dark Gold Subscription Highlight Card (Always Active & Unblurred) */}
         <div className="sidebar-subscription-section">
           <button
             type="button"
@@ -272,7 +297,9 @@ export default function Sidebar(): React.ReactElement {
             <div className="sidebar-subscription-content">
               <span className="sidebar-subscription-title">Subscriptions</span>
               <span className="sidebar-subscription-subtitle">
-                Manage plans & billing
+                {isSubscribed
+                  ? "Manage plans & billing"
+                  : "Activate plan to unlock menu"}
               </span>
             </div>
             <span className="sidebar-subscription-chevron">
@@ -287,26 +314,44 @@ export default function Sidebar(): React.ReactElement {
           <nav className="sidebar-nav-list">
             {NAV_ITEMS.map((item) => {
               if (item.children && item.children.length > 0) {
-                const isOpen = !!openMenus[item.id];
-                const isParentActive = item.children.some((child) =>
-                  child.activePaths.some((p) => pathname.startsWith(p)),
-                );
+                const isOpen = !isLocked && !!openMenus[item.id];
+                const isParentActive =
+                  !isLocked &&
+                  item.children.some((child) =>
+                    child.activePaths.some((p) => pathname.startsWith(p)),
+                  );
 
                 return (
-                  <div key={item.id} className="sidebar-dropdown-group">
+                  <div
+                    key={item.id}
+                    className={`sidebar-dropdown-group ${
+                      isLocked ? "sidebar-nav-locked" : ""
+                    }`}
+                  >
                     <button
                       type="button"
+                      disabled={isLocked}
+                      aria-disabled={isLocked}
+                      tabIndex={isLocked ? -1 : 0}
                       className={`sidebar-nav-item sidebar-parent-item ${
                         isParentActive ? "sidebar-parent-active" : ""
-                      }`}
+                      } ${isLocked ? "sidebar-item-blurred" : ""}`}
                       onClick={() => toggleSubMenu(item.id)}
                     >
                       <span className="sidebar-nav-icon">{item.icon}</span>
                       <span className="sidebar-nav-label">{item.label}</span>
-                      <LuChevronDown
-                        size={16}
-                        className={`sidebar-arrow-icon ${isOpen ? "sidebar-arrow-open" : ""}`}
-                      />
+                      {isLocked ? (
+                        <span className="sidebar-lock-pill" aria-hidden="true">
+                          <LuLock size={13} />
+                        </span>
+                      ) : (
+                        <LuChevronDown
+                          size={16}
+                          className={`sidebar-arrow-icon ${
+                            isOpen ? "sidebar-arrow-open" : ""
+                          }`}
+                        />
+                      )}
                     </button>
 
                     {isOpen && (
@@ -341,18 +386,29 @@ export default function Sidebar(): React.ReactElement {
                 );
               }
 
-              const isActive = item.activePaths?.some((p) =>
-                pathname.startsWith(p),
-              );
+              const isActive =
+                !isLocked &&
+                item.activePaths?.some((p) => pathname.startsWith(p));
+
               return (
                 <button
                   key={item.id}
                   type="button"
-                  className={`sidebar-nav-item ${isActive ? "sidebar-nav-item-active" : ""}`}
+                  disabled={isLocked}
+                  aria-disabled={isLocked}
+                  tabIndex={isLocked ? -1 : 0}
+                  className={`sidebar-nav-item ${
+                    isActive ? "sidebar-nav-item-active" : ""
+                  } ${isLocked ? "sidebar-item-blurred" : ""}`}
                   onClick={() => item.path && handleNavClick(item.path)}
                 >
                   <span className="sidebar-nav-icon">{item.icon}</span>
                   <span className="sidebar-nav-label">{item.label}</span>
+                  {isLocked && (
+                    <span className="sidebar-lock-pill" aria-hidden="true">
+                      <LuLock size={13} />
+                    </span>
+                  )}
                 </button>
               );
             })}

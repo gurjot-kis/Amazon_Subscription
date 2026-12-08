@@ -67,6 +67,13 @@ export default function LoginPage(): React.ReactElement {
           rawData.profilePicture ||
           "",
         token: String(rawData.token || userPayload.token || ""),
+
+        // Subscription Details
+        isSubscribed: userPayload.isSubscribed ?? false,
+        subscriptionExpiresAt: userPayload.subscriptionExpiresAt ?? null,
+        activePackageId: userPayload.activePackageId ?? null,
+        activeSubscriptionPaymentId:
+          userPayload.activeSubscriptionPaymentId ?? null,
       };
 
       // Store in LocalStorage / Cookie Session
@@ -85,6 +92,12 @@ export default function LoginPage(): React.ReactElement {
             createdAt: userPayload.createdAt || new Date().toISOString(),
             updatedAt: userPayload.updatedAt || new Date().toISOString(),
             token: authUser.token,
+
+            // Subscription Details
+            isSubscribed: authUser.isSubscribed,
+            subscriptionExpiresAt: authUser.subscriptionExpiresAt,
+            activePackageId: authUser.activePackageId,
+            activeSubscriptionPaymentId: authUser.activeSubscriptionPaymentId,
           },
           token: authUser.token,
         }),

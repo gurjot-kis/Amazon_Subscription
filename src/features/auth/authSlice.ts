@@ -8,6 +8,13 @@ interface AuthState {
   isAuthenticated: boolean;
 }
 
+export interface SubscriptionFields {
+  isSubscribed: boolean;
+  subscriptionExpiresAt: string | null;
+  activePackageId: string | null;
+  activeSubscriptionPaymentId: string | null;
+}
+
 // Helper to load and map local admin auth data to Redux state
 const getInitialState = (): AuthState => {
   const localToken = getStoredToken();
@@ -26,6 +33,13 @@ const getInitialState = (): AuthState => {
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       token: localToken,
+
+      // Subscription Details
+      isSubscribed: localUser.isSubscribed ?? false,
+      subscriptionExpiresAt: localUser.subscriptionExpiresAt ?? null,
+      activePackageId: localUser.activePackageId ?? null,
+      activeSubscriptionPaymentId:
+        localUser.activeSubscriptionPaymentId ?? null,
     };
     return {
       user: mappedUser,
@@ -66,9 +80,16 @@ const authSlice = createSlice({
     updateUser: (state, action: PayloadAction<User>) => {
       state.user = action.payload;
     },
+
+    updateSubscription: (state, action: PayloadAction<SubscriptionFields>) => {
+      if (state.user) {
+        state.user = { ...state.user, ...action.payload };
+      }
+    },
   },
 });
 
-export const { setCredentials, logout, updateUser } = authSlice.actions;
+export const { setCredentials, logout, updateUser, updateSubscription } =
+  authSlice.actions;
 
 export default authSlice.reducer;

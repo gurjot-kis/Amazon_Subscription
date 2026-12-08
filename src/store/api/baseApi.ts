@@ -81,6 +81,7 @@ export const baseApi = createApi({
     "Admin",
     "PlanDuration",
     "Package",
+    "SubscriptionPayment",
   ],
   endpoints: () => ({}),
 });

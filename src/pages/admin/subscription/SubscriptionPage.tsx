@@ -1,13 +1,25 @@
 import { useEffect, useMemo, useState } from "react";
-import { useFetchAdminPackagesQuery } from "../../../features/plan/planApi";
+import {
+  useFetchAdminPackagesQuery,
+  useFetchMySubscriptionQuery,
+  useCreateSubscriptionOrderMutation,
+  useVerifySubscriptionPaymentMutation,
+  useActivateFreeTrialMutation,
+} from "../../../features/plan/planApi";
 import type {
   AdminPackage,
   PackageContentItem,
 } from "../../../features/plan/planTypes";
 import { resolveAssetUrl } from "../../../utils/assetUrl";
+import { loadRazorpay } from "../../../utils/loadRazorpay";
+import ActivePlanModal from "../../../components/common/ActivePlanModal";
 import "../../../styles/plan/SubscriptionPage.css";
 import { useHeader } from "../../../layout/LayoutContext";
 
+import { useAppDispatch } from "../../../store/hooks";
+import { updateSubscription } from "../../../features/auth/authSlice";
+import { updateAuthSessionSubscription } from "../../../utils/auth";
+import SubscriptionPaymentHistory from "./SubscriptionPaymentHistory";
 // ----------------------------------------------------------------------------
 // Helpers
 // ----------------------------------------------------------------------------
@@ -37,6 +49,11 @@ const getMonthlyEquivalent = (pkg: AdminPackage): string | null => {
   const { totalMonths } = pkg.duration;
   if (pkg.price <= 0 || totalMonths < 2) return null;
   return `${formatPrice(pkg.price / totalMonths)} / month, billed once`;
+};
+
+const getErrorMessage = (err: unknown, fallback: string): string => {
+  const e = err as { data?: { message?: string }; message?: string };
+  return e?.data?.message || e?.message || fallback;
 };
 
 // ----------------------------------------------------------------------------
@@ -95,13 +112,47 @@ const FeatureIcon = ({ item }: { item: PackageContentItem }) => {
   );
 };
 
+const InfoIcon = () => (
+  <svg
+    viewBox="0 0 16 16"
+    width="17"
+    height="17"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="8" cy="8" r="6.2" />
+
+    <path
+      d="M6.3 5.8c.2-1.1 1.1-1.8 2.2-1.4.8.3 1.2 1.1 1 1.9-.3.9-.9 1.3-1.5 1.7"
+      strokeWidth="1.3"
+    />
+
+    <circle cx="8" cy="10.7" r="0.75" fill="currentColor" stroke="none" />
+  </svg>
+);
 interface PlanCardProps {
   pkg: AdminPackage;
   selected: boolean;
+  processing: boolean;
+  disabled: boolean;
+  isActive: boolean;
+  hasActivePlan: boolean;
   onSelect: (pkg: AdminPackage) => void;
 }
 
-const PlanCard = ({ pkg, selected, onSelect }: PlanCardProps) => {
+const PlanCard = ({
+  pkg,
+  selected,
+  processing,
+  disabled,
+  isActive,
+  hasActivePlan,
+  onSelect,
+}: PlanCardProps) => {
   const isFree = pkg.price === 0;
   const discount = getDiscountPercent(pkg.price, pkg.compareAtPrice);
   const monthly = getMonthlyEquivalent(pkg);
@@ -110,9 +161,20 @@ const PlanCard = ({ pkg, selected, onSelect }: PlanCardProps) => {
     "sub-card",
     pkg.isRecommended ? "sub-card--recommended" : "",
     selected ? "sub-card--selected" : "",
+    isActive ? "sub-card--active" : "",
   ]
     .filter(Boolean)
     .join(" ");
+
+  const buttonText = processing
+    ? "Processing…"
+    : isActive
+      ? "Active Plan"
+      : isFree
+        ? "Start Free Trial"
+        : hasActivePlan
+          ? "Switch Plan"
+          : "Choose Plan";
 
   return (
     <article className={classes} aria-label={pkg.name}>
@@ -128,8 +190,15 @@ const PlanCard = ({ pkg, selected, onSelect }: PlanCardProps) => {
       <header className="sub-card__head">
         <div className="sub-card__title-row">
           <h2 className="sub-card__name">{pkg.name}</h2>
-          {pkg.isRecommended && (
-            <span className="sub-badge sub-badge--value">Best Value</span>
+          {isActive ? (
+            <span className="sub-badge sub-badge--active">
+              <CheckIcon />
+              <span>Current</span>
+            </span>
+          ) : (
+            pkg.isRecommended && (
+              <span className="sub-badge sub-badge--value">Best Value</span>
+            )
           )}
         </div>
         <p className="sub-card__duration">{pkg.duration.label}</p>
@@ -173,30 +242,49 @@ const PlanCard = ({ pkg, selected, onSelect }: PlanCardProps) => {
       </div>
 
       <ul className="sub-features">
-        {pkg.content.map((item, index) => (
-          <li className="sub-feature" key={`${pkg._id}-${index}`}>
-            <FeatureIcon item={item} />
-            <span className="sub-feature__text">
-              {item.label}
-              {item.info && (
-                <small className="sub-feature__info">{item.info}</small>
-              )}
-            </span>
-          </li>
-        ))}
+        {pkg.content.map((item, index) => {
+          const tooltipId = `sub-tip-${pkg._id}-${index}`;
+
+          return (
+            <li className="sub-feature" key={`${pkg._id}-${index}`}>
+              <FeatureIcon item={item} />
+              <span className="sub-feature__text">
+                <span className="sub-feature__label-wrap">
+                  <span className="sub-feature__label">{item.label}</span>
+                  {item.info && (
+                    <span className="sub-tooltip">
+                      <button
+                        type="button"
+                        className="sub-tooltip__trigger"
+                        aria-describedby={tooltipId}
+                        aria-label={`More info about ${item.label}`}
+                      >
+                        <InfoIcon />
+                      </button>
+                      <span
+                        id={tooltipId}
+                        role="tooltip"
+                        className="sub-tooltip__bubble"
+                      >
+                        {item.info}
+                      </span>
+                    </span>
+                  )}
+                </span>
+              </span>
+            </li>
+          );
+        })}
       </ul>
 
       <button
         type="button"
         className="sub-card__cta"
         onClick={() => onSelect(pkg)}
-        aria-pressed={selected}
+        aria-pressed={isActive}
+        disabled={disabled}
       >
-        {selected
-          ? "Selected Plan"
-          : isFree
-            ? "Start Free Trial"
-            : "Choose Plan"}
+        {buttonText}
       </button>
     </article>
   );
@@ -217,8 +305,11 @@ const SkeletonCard = () => (
 // Page
 // ----------------------------------------------------------------------------
 
+type Notice = { type: "success" | "error"; text: string };
+
 const SubscriptionPage = () => {
   const { setHeaderConfig } = useHeader();
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
     setHeaderConfig({
@@ -229,7 +320,51 @@ const SubscriptionPage = () => {
 
   const { data, isLoading, isError, refetch, isFetching } =
     useFetchAdminPackagesQuery();
+
+  // Always hit the subscription status API when this page opens
+  const { data: subData, isLoading: isSubLoading } =
+    useFetchMySubscriptionQuery(undefined, {
+      refetchOnMountOrArgChange: true,
+    });
+
+  const [createOrder] = useCreateSubscriptionOrderMutation();
+  const [verifyPayment] = useVerifySubscriptionPaymentMutation();
+  const [activateFreeTrial] = useActivateFreeTrialMutation();
+
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [processingId, setProcessingId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<Notice | null>(null);
+  const [activeModalOpen, setActiveModalOpen] = useState(false);
+
+  const subscription = subData?.data;
+  const hasActivePlan = Boolean(
+    subscription?.isSubscribed && subscription.activePackage,
+  );
+  const activePackageId = hasActivePlan
+    ? (subscription?.activePackage?._id ?? null)
+    : null;
+  const activePackageName = subscription?.activePackage?.name ?? "this plan";
+
+  const syncSubscription = (fields: {
+    isSubscribed: boolean;
+    subscriptionExpiresAt: string | null;
+    activePackageId: string | null;
+    activeSubscriptionPaymentId: string | null;
+  }) => {
+    dispatch(updateSubscription(fields));
+    updateAuthSessionSubscription(fields);
+  };
+
+  useEffect(() => {
+    if (!subscription) return;
+
+    syncSubscription({
+      isSubscribed: subscription.isSubscribed,
+      subscriptionExpiresAt: subscription.subscriptionExpiresAt,
+      activePackageId: subscription.activePackage?._id ?? null,
+      activeSubscriptionPaymentId: subscription.latestPayment?._id ?? null,
+    });
+  }, [subscription]);
 
   const packages = useMemo(
     () =>
@@ -239,13 +374,161 @@ const SubscriptionPage = () => {
     [data],
   );
 
-  const handleSelect = (pkg: AdminPackage) => {
+  const getId = (ref: { _id: string } | string | null | undefined) =>
+    typeof ref === "object" && ref !== null ? ref._id : (ref ?? null);
+
+  const handleSelect = async (pkg: AdminPackage) => {
+    if (processingId) return;
+
+    setNotice(null);
+
+    // Already on this plan: just inform the user
+    if (pkg._id === activePackageId) {
+      setActiveModalOpen(true);
+      return;
+    }
+
     setSelectedId(pkg._id);
-    // TODO: create subscription order for `pkg._id` once the subscription API is added.
+
+    // Razorpay cannot create ₹0 orders.
+    if (pkg.price === 0) {
+      setProcessingId(pkg._id);
+
+      try {
+        const result = await activateFreeTrial({
+          package_id: pkg._id,
+        }).unwrap();
+
+        if (result.data.isSubscribed) {
+          const { payment, subscriptionExpiresAt } = result.data;
+
+          syncSubscription({
+            isSubscribed: true,
+            subscriptionExpiresAt,
+            activePackageId: getId(payment.package_id) ?? pkg._id,
+            activeSubscriptionPaymentId: payment._id,
+          });
+
+          setNotice({
+            type: "success",
+            text: "Free trial activated! Your subscription is now active.",
+          });
+        }
+      } catch (err) {
+        setNotice({
+          type: "error",
+          text: getErrorMessage(err, "Could not activate free trial."),
+        });
+      } finally {
+        setProcessingId(null);
+      }
+
+      return;
+    }
+
+    setProcessingId(pkg._id);
+
+    try {
+      // 1. Load Razorpay checkout script
+      const loaded = await loadRazorpay();
+      if (!loaded || !window.Razorpay) {
+        throw new Error(
+          "Unable to load payment gateway. Check your connection.",
+        );
+      }
+
+      // 2. Create the order on your backend
+      const res = await createOrder({ package_id: pkg._id }).unwrap();
+      const order = res.data;
+
+      // Guards against ondismiss firing after a finished payment
+      let finished = false;
+
+      // 3. Open Razorpay checkout
+      const rzp = new window.Razorpay({
+        key: order.key_id,
+        amount: order.amount_minor,
+        currency: order.currency,
+        order_id: order.razorpay_order_id,
+        name: "Your Business Name", // TODO
+        description: `${order.package_name} • ${order.duration_label}`,
+        theme: { color: "#4f46e5" }, // TODO: your brand color
+        // prefill: { name: "", email: "", contact: "" },
+
+        handler: async (response) => {
+          finished = true;
+          try {
+            const result = await verifyPayment(response).unwrap();
+
+            if (result.data.isSubscribed) {
+              const { payment } = result.data;
+
+              syncSubscription({
+                isSubscribed: true,
+                subscriptionExpiresAt: payment.period_end,
+                activePackageId: getId(payment.package_id) ?? pkg._id,
+                activeSubscriptionPaymentId: payment._id,
+              });
+
+              setNotice({
+                type: "success",
+                text: "Payment successful! Your subscription is active.",
+              });
+            } else {
+              setNotice({
+                type: "error",
+                text: "Payment received but could not be confirmed yet. Contact support if the amount was deducted.",
+              });
+            }
+          } catch (err) {
+            setNotice({
+              type: "error",
+              text: getErrorMessage(err, "Payment verification failed."),
+            });
+          } finally {
+            setProcessingId(null);
+          }
+        },
+
+        modal: {
+          ondismiss: () => {
+            if (finished) return;
+            setProcessingId(null);
+            setNotice({ type: "error", text: "Payment cancelled." });
+          },
+        },
+      });
+
+      rzp.on("payment.failed", (resp) => {
+        finished = true;
+        setProcessingId(null);
+        setNotice({
+          type: "error",
+          text: resp.error.description || "Payment failed. Please try again.",
+        });
+      });
+
+      rzp.open();
+    } catch (err) {
+      setProcessingId(null);
+      setNotice({
+        type: "error",
+        text: getErrorMessage(err, "Could not start payment."),
+      });
+    }
   };
 
   return (
     <section className="sub-page">
+      {notice && (
+        <div
+          className={`sub-notice sub-notice--${notice.type}`}
+          role={notice.type === "error" ? "alert" : "status"}
+        >
+          {notice.text}
+        </div>
+      )}
+
       {isLoading ? (
         <div className="sub-grid" role="status" aria-label="Loading plans">
           <SkeletonCard />
@@ -281,11 +564,31 @@ const SubscriptionPage = () => {
               key={pkg._id}
               pkg={pkg}
               selected={selectedId === pkg._id}
+              processing={processingId === pkg._id}
+              // Wait for subscription status so nobody pays for their active plan
+              disabled={processingId !== null || isSubLoading}
+              isActive={pkg._id === activePackageId}
+              hasActivePlan={hasActivePlan}
               onSelect={handleSelect}
             />
           ))}
         </div>
       )}
+
+      <SubscriptionPaymentHistory
+        activePaymentId={
+          subscription?.isSubscribed
+            ? (subscription.latestPayment?._id ?? null)
+            : null
+        }
+      />
+
+      <ActivePlanModal
+        open={activeModalOpen}
+        planName={activePackageName}
+        expiresAt={subscription?.subscriptionExpiresAt}
+        onClose={() => setActiveModalOpen(false)}
+      />
     </section>
   );
 };

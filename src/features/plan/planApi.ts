@@ -20,6 +20,15 @@ import type {
   DeletePackageResponse,
   PackageContentItem,
   FetchAdminPackagesResponse,
+  CreateSubscriptionOrderPayload,
+  CreateSubscriptionOrderResponse,
+  VerifySubscriptionPaymentPayload,
+  VerifySubscriptionPaymentResponse,
+  FetchMySubscriptionResponse,
+  FetchSubscriptionPaymentsParams,
+  FetchSubscriptionPaymentsResponse,
+  ActivateFreeTrialResponse,
+  ActivateFreeTrialPayload,
 } from "./planTypes";
 
 const hasPackageIconFiles = (content?: PackageContentItem[]): boolean => {
@@ -321,6 +330,85 @@ export const planApi = baseApi.injectEndpoints({
     // ------------------------------------------------------------------------
     // SUBSCRIPTION ENDPOINTS (Add admin subscription endpoints here later)
     // ------------------------------------------------------------------------
+
+    createSubscriptionOrder: builder.mutation<
+      CreateSubscriptionOrderResponse,
+      CreateSubscriptionOrderPayload
+    >({
+      query: (body) => ({
+        url: "/admin/subscription/create-order",
+        method: "POST",
+        body,
+      }),
+      extraOptions: { requiresAuth: true },
+    }),
+
+    verifySubscriptionPayment: builder.mutation<
+      VerifySubscriptionPaymentResponse,
+      VerifySubscriptionPaymentPayload
+    >({
+      query: (body) => ({
+        url: "/admin/subscription/verify",
+        method: "POST",
+        body,
+      }),
+      extraOptions: { requiresAuth: true },
+      invalidatesTags: ["Package", "SubscriptionPayment"],
+    }),
+
+    fetchMySubscription: builder.query<FetchMySubscriptionResponse, void>({
+      query: () => ({
+        url: "/admin/subscription/me",
+        method: "GET",
+      }),
+      extraOptions: { requiresAuth: true },
+      providesTags: ["Package"],
+    }),
+
+    activateFreeTrial: builder.mutation<
+      ActivateFreeTrialResponse,
+      ActivateFreeTrialPayload
+    >({
+      query: (body) => ({
+        url: "/admin/subscription/activate-free",
+        method: "POST",
+        body,
+      }),
+      extraOptions: { requiresAuth: true },
+      invalidatesTags: ["Package", "SubscriptionPayment"],
+    }),
+
+    // ------------------------------------------------------------------------
+    // ADMIN SUBSCRIPTION PAYMENT HISTORY
+    // ------------------------------------------------------------------------
+
+    fetchSubscriptionPayments: builder.query<
+      FetchSubscriptionPaymentsResponse,
+      FetchSubscriptionPaymentsParams | undefined
+    >({
+      query: (params) => {
+        const queryParams = new URLSearchParams();
+
+        if (params) {
+          if (params.page !== undefined) {
+            queryParams.set("page", String(params.page));
+          }
+
+          if (params.limit !== undefined) {
+            queryParams.set("limit", String(params.limit));
+          }
+        }
+
+        const qs = queryParams.toString();
+
+        return {
+          url: `/admin/subscription/payments${qs ? `?${qs}` : ""}`,
+          method: "GET",
+        };
+      },
+      extraOptions: { requiresAuth: true },
+      providesTags: ["SubscriptionPayment"],
+    }),
   }),
 });
 
@@ -352,4 +440,17 @@ export const {
 export const { useFetchAdminPackagesQuery, useLazyFetchAdminPackagesQuery } =
   planApi;
 
-// Subscription Hooks (Export here when added)
+// Subscription Hooks
+export const {
+  useCreateSubscriptionOrderMutation,
+  useVerifySubscriptionPaymentMutation,
+  useFetchMySubscriptionQuery,
+  useLazyFetchMySubscriptionQuery,
+  useActivateFreeTrialMutation,
+} = planApi;
+
+// Subscription Payment History Hooks
+export const {
+  useFetchSubscriptionPaymentsQuery,
+  useLazyFetchSubscriptionPaymentsQuery,
+} = planApi;
