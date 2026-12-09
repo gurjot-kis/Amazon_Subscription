@@ -9,7 +9,7 @@ import type {
 import { DataTable } from "../../../components/common/DataTable/DataTable";
 import type { DataTableColumn } from "../../../components/common/DataTable/DataTable.types";
 
-const PAGE_LIMIT = 10;
+const PAGE_LIMIT = 5;
 
 interface SubscriptionPaymentHistoryProps {
   activePaymentId?: string | null;

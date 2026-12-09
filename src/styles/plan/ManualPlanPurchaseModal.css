@@ -1,0 +1,509 @@
+.owner-sub-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.owner-sub-modal-dialog {
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+}
+
+.owner-sub-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.owner-sub-modal-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.owner-sub-modal-subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.owner-sub-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.owner-sub-modal-close:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.owner-sub-modal-body {
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.owner-sub-modal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.owner-sub-modal-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.owner-sub-modal-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.owner-sub-modal-req {
+  color: #dc2626;
+}
+
+.owner-sub-modal-optional {
+  font-weight: 500;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.owner-sub-modal-hint {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.owner-sub-modal-state {
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px dashed #cbd5e1;
+  background: #f8fafc;
+  text-align: center;
+  font-size: 13px;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.owner-sub-modal-state--error {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.owner-sub-modal-retry-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #fca5a5;
+  background: #ffffff;
+  color: #b91c1c;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Plan Cards */
+.owner-sub-modal-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 12px;
+}
+
+.owner-sub-modal-plan-card {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 14px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: all 0.16s ease;
+}
+
+.owner-sub-modal-plan-card:hover {
+  border-color: #94a3b8;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.owner-sub-modal-plan-card.is-selected {
+  border-color: #0f172a;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+}
+
+.owner-sub-modal-plan-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.owner-sub-modal-plan-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.owner-sub-modal-rec-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  flex-shrink: 0;
+}
+
+.owner-sub-modal-plan-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 19px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.owner-sub-modal-plan-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #475569;
+}
+
+.owner-sub-modal-select-btn {
+  margin-top: 4px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.owner-sub-modal-select-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.owner-sub-modal-select-btn.is-selected {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+/* Payment Method Radio Cards */
+.owner-sub-modal-methods-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 540px) {
+  .owner-sub-modal-methods-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.owner-sub-modal-method-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  margin: 0;
+}
+
+.owner-sub-modal-method-card:hover {
+  border-color: #94a3b8;
+  background: #f8fafc;
+}
+
+.owner-sub-modal-method-card.is-checked {
+  border-color: #0f172a;
+  background: #f8fafc;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.owner-sub-modal-radio-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.owner-sub-modal-method-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #1e293b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.owner-sub-modal-method-card.is-checked .owner-sub-modal-method-icon {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.owner-sub-modal-method-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.owner-sub-modal-method-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.owner-sub-modal-method-sub {
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+.owner-sub-modal-radio-indicator {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 2px solid #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.owner-sub-modal-method-card.is-checked .owner-sub-modal-radio-indicator {
+  border-color: #0f172a;
+  box-shadow: inset 0 0 0 4px #0f172a;
+}
+
+/* Input & Footer */
+.owner-sub-modal-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  font-size: 13.5px;
+  color: #0f172a;
+  background: #ffffff;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.owner-sub-modal-input:focus {
+  outline: none;
+  border-color: #0f172a;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+}
+
+.owner-sub-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.owner-sub-modal-cancel-btn {
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.owner-sub-modal-cancel-btn:hover:not(:disabled) {
+  background: #f8fafc;
+}
+
+.owner-sub-modal-submit-btn {
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: 1px solid #0f172a;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.owner-sub-modal-submit-btn:hover:not(:disabled) {
+  background: #1e293b;
+}
+
+.owner-sub-modal-submit-btn:disabled,
+.owner-sub-modal-cancel-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Current Plan Summary Card */
+.owner-sub-modal-current-plan {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 1.5px solid #bfdbfe;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.owner-sub-modal-current-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.owner-sub-modal-current-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #1d4ed8;
+  background: #ffffff;
+  border: 1px solid #bfdbfe;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.owner-sub-modal-current-status {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.owner-sub-modal-current-status.is-active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.owner-sub-modal-current-status.is-expired {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.owner-sub-modal-current-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.owner-sub-modal-current-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.owner-sub-modal-current-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 3px;
+  font-size: 12px;
+  color: #475569;
+}
+
+.owner-sub-modal-current-expiry {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.owner-sub-modal-current-via {
+  text-transform: capitalize;
+  color: #64748b;
+}
+
+.owner-sub-modal-current-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+  flex-shrink: 0;
+}
+
+.owner-sub-modal-curr-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+  flex-shrink: 0;
+}

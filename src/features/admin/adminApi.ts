@@ -67,7 +67,7 @@ export const adminApi = baseApi.injectEndpoints({
       extraOptions: {
         requiresAuth: true,
       },
-      invalidatesTags: ["Admin"],
+      invalidatesTags: ["Admin","OwnerSubscriptions"],
     }),
 
     // Update Admin (PUT with multipart/form-data or JSON)
@@ -80,7 +80,7 @@ export const adminApi = baseApi.injectEndpoints({
       extraOptions: {
         requiresAuth: true,
       },
-      invalidatesTags: ["Admin"],
+      invalidatesTags: ["Admin", "OwnerSubscriptions"],
     }),
 
     // Toggle Admin Status
@@ -104,7 +104,7 @@ export const adminApi = baseApi.injectEndpoints({
       extraOptions: {
         requiresAuth: true,
       },
-      invalidatesTags: ["Admin"],
+      invalidatesTags: ["Admin", "OwnerSubscriptions"],
     }),
   }),
 });
