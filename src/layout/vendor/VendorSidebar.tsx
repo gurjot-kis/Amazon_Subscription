@@ -9,6 +9,7 @@ import {
   LuStore,
   LuTicketPercent,
   LuImages,
+  LuUsers,
 } from "react-icons/lu";
 
 import { getStoredUser, clearAuthSession } from "../../utils/auth";
@@ -49,6 +50,14 @@ const NAV_ITEMS: NavItem[] = [
     path: VENDOR_ROUTES.profile,
     activePaths: [VENDOR_ROUTES.profile],
     icon: <LuUserRound size={20} />,
+  },
+
+  {
+    id: "Users",
+    label: "Users",
+    path: VENDOR_ROUTES.users,
+    activePaths: [VENDOR_ROUTES.users],
+    icon: <LuUsers size={20} />,
   },
 
   {

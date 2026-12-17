@@ -24,7 +24,7 @@ import {
 } from "react-icons/md";
 import "../../../styles/wallet/WalletSettingsList.css";
 
-const isDefault = (s: WalletSettings) => s.key === "default";
+const isDefault = (s: WalletSettings) => s.is_default;
 const PAGE_LIMIT = 10;
 
 // Helper: Convert paise from API to Rupees and format as currency
@@ -101,13 +101,13 @@ const WalletSettingsList = () => {
 
   const handleDeleteConfirm = async () => {
     if (!selectedSetting) return;
-    const keyName = selectedSetting.key;
+    const label = `Wallet Profile ID ${selectedSetting._id.slice(-8)}`;
     try {
       await deleteWalletSettings(selectedSetting._id).unwrap();
       setIsDeleteModalOpen(false);
       setSelectedSetting(null);
       toast.success("Wallet setting deleted", {
-        description: `"${keyName}" has been successfully removed.`,
+        description: `"${label}" has been successfully removed.`,
       });
     } catch (err: any) {
       const errMsg =
@@ -118,7 +118,7 @@ const WalletSettingsList = () => {
 
   const columns: DataTableColumn<WalletSettings>[] = [
     {
-      key: "key" as any,
+      key: "is_default" as any,
       header: "Configuration",
       isPrimary: true,
       render: (s, index) => {
@@ -291,8 +291,10 @@ const WalletSettingsList = () => {
         message={
           <>
             Are you sure you want to delete{" "}
-            <strong>"{selectedSetting?.key}"</strong>? This action cannot be
-            undone.
+            <strong>
+              "Wallet Profile ID {selectedSetting?._id.slice(-8)}"
+            </strong>
+            ? This action cannot be undone.
           </>
         }
       />

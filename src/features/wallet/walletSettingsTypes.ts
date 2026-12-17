@@ -1,6 +1,7 @@
 export interface WalletSettings {
   _id: string;
-  key: string;
+  admin_id?: string;
+  is_default: boolean;
   enabled: boolean;
   min_topup: number;
   max_topup: number;
@@ -40,7 +41,6 @@ export type DeleteWalletSettingsResponse = ApiResponse<null>;
 export interface GetWalletSettingsParams {
   page?: number;
   limit?: number;
-  key?: string;
   enabled?: boolean;
 }
 

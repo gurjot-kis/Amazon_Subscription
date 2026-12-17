@@ -147,11 +147,11 @@ const CustomSelect = ({
 
       {isOpen && (
         <div className="dt-custom-select-menu">
-          {options.map((opt) => {
+          {options.map((opt, i) => {
             const isSelected = opt.value === value;
             return (
               <button
-                key={opt.value}
+                key={opt.value || `option-${i}`}
                 type="button"
                 className={`dt-custom-select-item ${isSelected ? "is-active" : ""}`}
                 onClick={() => {

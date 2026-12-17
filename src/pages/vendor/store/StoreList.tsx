@@ -380,14 +380,14 @@ const StoreList: React.FC = () => {
           </p>
         </div>
 
-        {/* <button
+        <button
           type="button"
           className="sl-create-btn"
           onClick={() => navigate("/vendor/stores/add")}
         >
           <Plus size={16} strokeWidth={2.5} />
           <span>Add New Store</span>
-        </button> */}
+        </button>
       </div>
 
       {/* ── Grid ── */}

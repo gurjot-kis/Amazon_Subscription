@@ -57,6 +57,8 @@ export const VENDOR_ROUTES = {
   profile: "/vendor/profile",
   support: "/vendor/support",
 
+  users: "/vendor/users",
+
   products: "/vendor/products",
   productsNew: "/vendor/products/add",
   productEdit: "/vendor/products/:productId/edit",

@@ -62,6 +62,7 @@ import AddPlanDuration from "./pages/owner/planDuration/AddPlanDuration";
 import Plans from "./pages/owner/plans/Plans";
 import AddPlan from "./pages/owner/plans/AddPlan";
 import SubscriptionPage from "./pages/admin/subscription/SubscriptionPage";
+import VendorUserList from "./pages/vendor/user/VendorUserList";
 
 function App() {
   return (
@@ -182,6 +183,9 @@ function App() {
               path={VENDOR_ROUTES.profile}
               element={<VendorProfilePage />}
             />
+
+            <Route path={VENDOR_ROUTES.users} element={<VendorUserList />} />
+
             <Route
               path={VENDOR_ROUTES.support}
               element={<VendorSupportPage />}
