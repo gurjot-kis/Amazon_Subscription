@@ -1,5 +1,8 @@
 import { baseApi } from "../../store/api/baseApi";
-import type { GetDashboardResponse } from "./dashboardTypes";
+import type {
+  GetDashboardResponse,
+  GetOwnerDashboardResponse,
+} from "./dashboardTypes";
 
 export const dashboardApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -12,7 +15,17 @@ export const dashboardApi = baseApi.injectEndpoints({
         requiresAuth: true,
       },
     }),
+
+    getOwnerDashboard: builder.query<GetOwnerDashboardResponse, void>({
+      query: () => ({
+        url: "/owner/dashboard",
+        method: "GET",
+      }),
+      extraOptions: {
+        requiresAuth: true,
+      },
+    }),
   }),
 });
 
-export const { useGetDashboardQuery } = dashboardApi;
+export const { useGetDashboardQuery, useGetOwnerDashboardQuery } = dashboardApi;

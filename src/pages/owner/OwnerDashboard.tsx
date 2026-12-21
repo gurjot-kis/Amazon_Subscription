@@ -1,6 +1,8 @@
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useHeader } from "../../layout/LayoutContext";
+// adjust this path to where your dashboardApi file lives
+import { useGetOwnerDashboardQuery } from "../../features/dashboard/dashboardApi";
 import "../../styles/dashboard/admin_dashboard.css";
 
 const Icons = {
@@ -52,12 +54,8 @@ const OwnerDashboard: React.FC = () => {
   const navigate = useNavigate();
   const { setHeaderConfig } = useHeader();
 
-  // Dummy data for now (replace with RTK Query hook later)
-  const isLoading = false;
-  const dummyOwnerStats = {
-    totalAdmins: 1,
-    activeSubscriptions: 1,
-  };
+  const { data, isLoading, isError, refetch } = useGetOwnerDashboardQuery();
+  const stats = data?.data;
 
   useEffect(() => {
     setHeaderConfig({
@@ -70,35 +68,49 @@ const OwnerDashboard: React.FC = () => {
     {
       id: "admins",
       title: "Total Admins",
-      value: dummyOwnerStats.totalAdmins.toLocaleString(),
-      variant: "earnings", // Reuses your primary violet card styling
+      value: (stats?.totalAdmins ?? 0).toLocaleString(),
+      variant: "earnings",
       icon: <Icons.Admins />,
       badge: "Active",
       caption: "Registered admin accounts",
-      navigatePath: "admins",
+      navigatePath: "admin/list",
     },
     {
       id: "subscriptions",
       title: "Admin Subscriptions",
-      value: dummyOwnerStats.activeSubscriptions.toLocaleString(),
-      variant: "orders", // Reuses your teal accent card styling
+      value: (stats?.subscribedAdmins ?? 0).toLocaleString(),
+      variant: "orders",
       icon: <Icons.Subscriptions />,
       badge: "Subscribed",
-      caption: "Active subscription plans",
-      navigatePath: "subscriptions",
+      caption: `${(stats?.unsubscribedAdmins ?? 0).toLocaleString()} not subscribed`,
+      navigatePath: "subscription/list",
     },
   ];
+
+  if (isError) {
+    return (
+      <div className="db-grid">
+        <div className="db-stat-card">
+          <h4 className="db-card-title">Unable to load dashboard data</h4>
+          <button
+            type="button"
+            className="db-card-badge"
+            style={{ cursor: "pointer", marginTop: 12 }}
+            onClick={() => refetch()}
+          >
+            Retry
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="db-grid">
       {cards.map((card) => {
         if (isLoading) {
           return (
-            <div
-              key={card.id}
-              className="db-stat-card"
-              style={{ cursor: card.navigatePath ? "pointer" : "default" }}
-            >
+            <div key={card.id} className="db-stat-card">
               <div className="db-card-header">
                 <div>
                   <div className="db-card-skeleton db-card-skeleton--title" />
@@ -114,6 +126,7 @@ const OwnerDashboard: React.FC = () => {
           <div
             key={card.id}
             className={`db-stat-card db-stat-card--${card.variant}`}
+            style={{ cursor: card.navigatePath ? "pointer" : "default" }}
             onClick={() => {
               if (card.navigatePath) {
                 navigate(`/owner/${card.navigatePath}`);
