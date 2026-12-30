@@ -10,6 +10,7 @@ import {
   LuTicketPercent,
   LuImages,
   LuUsers,
+  LuPalette,
 } from "react-icons/lu";
 
 import { getStoredUser, clearAuthSession } from "../../utils/auth";
@@ -98,6 +99,14 @@ const NAV_ITEMS: NavItem[] = [
     path: VENDOR_ROUTES.banners,
     activePaths: [VENDOR_ROUTES.banners],
     icon: <LuImages size={20} />,
+  },
+
+  {
+    id: "Theme",
+    label: "Theme Customization",
+    path: VENDOR_ROUTES.themes,
+    activePaths: [VENDOR_ROUTES.themes],
+    icon: <LuPalette size={20} />,
   },
 
   // {

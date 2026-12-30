@@ -1,0 +1,63 @@
+.themelist-info,
+.themelist-swatches,
+.themelist-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.themelist-actions {
+  justify-content: flex-end;
+}
+
+.themelist-thumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.themelist-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.themelist-name {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.themelist-subtext {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.themelist-swatch {
+  width: 22px;
+  height: 22px;
+  border: 1px solid #cbd5e1;
+  border-radius: 50%;
+}
+
+.themelist-swatch--empty {
+  border-style: dashed;
+}
+
+.themelist-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  color: #2563eb;
+}

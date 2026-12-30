@@ -21,6 +21,7 @@ import {
   LuPackage,
   LuCrown,
   LuLock,
+  LuPalette,
 } from "react-icons/lu";
 import { MdLayers, MdTune } from "react-icons/md";
 
@@ -162,6 +163,13 @@ const NAV_ITEMS: NavItem[] = [
     path: ROUTES.faqlist,
     activePaths: [ROUTES.faqlist],
     icon: <LuCircleHelp size={20} />,
+  },
+  {
+    id: "Theme",
+    label: "Theme Customization",
+    path: ROUTES.themes,
+    activePaths: [ROUTES.themes],
+    icon: <LuPalette size={20} />,
   },
 ];
 

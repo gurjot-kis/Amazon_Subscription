@@ -63,6 +63,10 @@ import Plans from "./pages/owner/plans/Plans";
 import AddPlan from "./pages/owner/plans/AddPlan";
 import SubscriptionPage from "./pages/admin/subscription/SubscriptionPage";
 import VendorUserList from "./pages/vendor/user/VendorUserList";
+import AdminThemePage from "./pages/admin/theme/AdminThemePage";
+import AdminThemeFormPage from "./pages/admin/theme/AdminThemeFormPage";
+import VendorThemePage from "./pages/vendor/theme/VendorThemePage";
+import VendorThemeFormPage from "./pages/vendor/theme/VendorThemeFormPage";
 
 function App() {
   return (
@@ -170,6 +174,10 @@ function App() {
             <Route path={ROUTES.subscriptions} element={<SubscriptionPage />} />
 
             <Route path={ROUTES.support} element={<SupportPage />} />
+
+            <Route path={ROUTES.themes} element={<AdminThemePage />} />
+            <Route path={ROUTES.addTheme} element={<AdminThemeFormPage />} />
+            <Route path={ROUTES.editTheme} element={<AdminThemeFormPage />} />
           </Route>
         </Route>
 
@@ -224,6 +232,16 @@ function App() {
             <Route path={VENDOR_ROUTES.banners} element={<BannerList />} />
             <Route path={VENDOR_ROUTES.addBanner} element={<CreateBanner />} />
             <Route path={VENDOR_ROUTES.editBanner} element={<CreateBanner />} />
+
+            <Route path={VENDOR_ROUTES.themes} element={<VendorThemePage />} />
+            <Route
+              path={VENDOR_ROUTES.addTheme}
+              element={<VendorThemeFormPage />}
+            />
+            <Route
+              path={VENDOR_ROUTES.editTheme}
+              element={<VendorThemeFormPage />}
+            />
           </Route>
         </Route>
         <Route path="*" element={<Navigate to={ROUTES.login} replace />} />

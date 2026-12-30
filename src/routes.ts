@@ -45,6 +45,10 @@ export const ROUTES = {
   addWalletSetings: "/admin/wallet-settings/add",
   editWalletSetings: "/admin/wallet-settings/:id/edit",
 
+  themes: "/admin/theme",
+  addTheme: "/admin/theme/add",
+  editTheme: "/admin/theme/:themeId/edit",
+
   faqlist: "/admin/faqs",
 
   subscriptions: "/admin/plans",
@@ -78,6 +82,10 @@ export const VENDOR_ROUTES = {
   banners: "/vendor/banners",
   addBanner: "/vendor/banners/add",
   editBanner: "/vendor/banners/:id/edit",
+
+  themes: "/vendor/theme",
+  addTheme: "/vendor/theme/add",
+  editTheme: "/vendor/theme/:themeId/edit",
 } as const;
 
 export const OWNER_ROUTES = {
